@@ -21,6 +21,14 @@ CHANNELS = {"alpha", "stable"}
 VERSION = re.compile(r"^\d+\.\d+\.\d+(\.\d+)*(-[0-9A-Za-z.]+|\.[A-Za-z][0-9A-Za-z.]*)?$")
 DEVICE = re.compile(r"^[a-z0-9_]+$")
 SECTION_TYPE = re.compile(r"^[a-z][a-z0-9_]*$")
+# Pictures in a section ("media"): an https URL, or a path in this repo. Software Updater from
+# 10.35 shows them; older apps ignore the field.
+MEDIA_URL = re.compile(r"^(https://[^/\s]+/\S*|(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)\S+)$")
+MEDIA_TYPES = {"webp", "gif", "png", "jpg", "jpeg", "image"}
+MEDIA_FIELDS = {"url", "type", "alt", "after_item", "width", "height"}
+MAX_MEDIA = 4
+# The app refuses a picture over 8 MB.
+MAX_MEDIA_BYTES = 8 * 1024 * 1024
 
 
 def version_key(version):
@@ -124,7 +132,56 @@ def check(path):
                 err(swhere, "items must be a non-empty list; drop empty sections")
             elif not all(non_empty_string(item) for item in items):
                 err(swhere, "every item must be a non-empty string")
+            if "media" in section:
+                check_media(section["media"], items, swhere, err)
     return errors
+
+
+def is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def check_media(media, items, where, err):
+    if not isinstance(media, list) or not media:
+        err(where, "media, when present, must be a non-empty list")
+        return
+    if len(media) > MAX_MEDIA:
+        err(where, f"media has {len(media)} entries; the app shows at most {MAX_MEDIA}")
+    item_count = len(items) if isinstance(items, list) else 0
+    for k, entry in enumerate(media):
+        mwhere = f"{where} media[{k}]"
+        if not isinstance(entry, dict):
+            err(mwhere, "must be an object")
+            continue
+        unknown = set(entry) - MEDIA_FIELDS
+        if unknown:
+            err(mwhere, f"unknown field(s) {sorted(unknown)}")
+        url = entry.get("url")
+        if not (isinstance(url, str) and MEDIA_URL.match(url)):
+            err(mwhere, "url required: https://… or a path in this repo such as media/10.35/name.webp")
+        elif not url.startswith("https://"):
+            local = (ROOT / url).resolve()
+            if ROOT not in local.parents:
+                err(mwhere, f"url '{url}' points outside this repo")
+            elif not local.is_file():
+                err(mwhere, f"url '{url}' is not a file in this repo")
+            elif local.stat().st_size > MAX_MEDIA_BYTES:
+                err(mwhere, f"'{url}' is over 8 MB; the app won't download it")
+        if "type" in entry and entry["type"] not in MEDIA_TYPES:
+            err(mwhere, f"type must be one of {sorted(MEDIA_TYPES)}")
+        if "alt" in entry and not non_empty_string(entry["alt"]):
+            err(mwhere, "alt, when present, must be a non-empty string")
+        if "after_item" in entry:
+            after = entry["after_item"]
+            if not (is_int(after) and 0 <= after):
+                err(mwhere, "after_item must be a whole number from 0")
+            elif after >= item_count:
+                err(mwhere, f"after_item {after} is past the last item ({item_count - 1}); leave it out to place the picture last")
+        if ("width" in entry) != ("height" in entry):
+            err(mwhere, "give width and height together, or neither")
+        for dim in ("width", "height"):
+            if dim in entry and not (is_int(entry[dim]) and entry[dim] > 0):
+                err(mwhere, f"{dim} must be a whole number of pixels")
 
 
 def main(argv):
