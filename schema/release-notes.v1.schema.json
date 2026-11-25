@@ -62,8 +62,50 @@
           "type": "array",
           "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
+        },
+        "media": {
+          "description": "Optional pictures shown in the section (Software Updater from 10.35; older apps ignore the field). A sibling of items, never objects inside items: older apps read items as strings only and would drop an object item's words. At most 4 are shown.",
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/media" }
         }
       }
+    },
+    "media": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "description": "An https URL, or a path in this repo (for example media/10.35/note-overlay.webp), read from the same raw.githubusercontent.com base as the notes. Use a new file name for a changed picture: devices cache by URL. At most 8 MB.",
+          "type": "string",
+          "pattern": "^(https://[^/\\s]+/\\S*|(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)\\S+)$"
+        },
+        "type": {
+          "description": "Optional. The app skips an entry whose type it can't show, so a newer type can be added for newer apps.",
+          "enum": ["webp", "gif", "png", "jpg", "jpeg", "image"]
+        },
+        "alt": {
+          "description": "Shown under the picture and read by screen readers.",
+          "type": "string",
+          "minLength": 1
+        },
+        "after_item": {
+          "description": "0-based index of the item the picture follows. Missing, or past the last item: after the last item.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "description": "Pixel width. With height, keeps the picture's space free while it loads.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "Pixel height. Give both width and height, or neither.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "dependentRequired": { "width": ["height"], "height": ["width"] }
     }
   }
 }

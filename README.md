@@ -49,6 +49,23 @@ It keeps the last good copy, so devices that loaded the notes once can still see
   Any other type is shown after them, under its own `title`, so you can add one without an app
   update. Leave out sections that would be empty.
 - **`title`** on a release is optional. When set, it's shown under the version.
+- **`media`** on a section is optional: pictures shown in that section, read by Software
+  Updater from 10.35 (older apps ignore it). An animated WebP plays and a tap pauses it; a GIF,
+  PNG or JPEG works too. Put the files under `media/<release>/` in this repo and give the path,
+  or give an https URL. Keep each under 8 MB, and use a new file name for a changed picture
+  (devices cache by URL).
+
+  ```json
+  { "type": "new", "title": "What's New",
+    "items": ["Note Overlay: pull the corner down to write a note", "…"],
+    "media": [{ "url": "media/10.35/note-overlay.webp", "type": "webp",
+                "alt": "Pulling the corner down", "after_item": 0, "width": 800, "height": 600 }] }
+  ```
+
+  `after_item` is the 0-based item the picture follows (leave it out to put it last). `width`
+  and `height` (both or neither) keep its space free while it loads. At most 4 per section.
+  Media goes beside `items`, never inside it: older apps read items as plain strings and would
+  drop the words of an item written as an object.
 - **Compatibility:** adding optional fields or new section types keeps `schemaVersion` 1. A
   change that old apps can't read goes in a new `v2/` folder; leave `v1/` in place for devices
   that haven't updated.
