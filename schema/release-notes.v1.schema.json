@@ -109,12 +109,14 @@
         "width": {
           "description": "Pixel width: 800 for a card.",
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 1024
         },
         "height": {
           "description": "Pixel height: equal to width.",
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 1024
         },
         "invert_in_dark": {
           "description": "Default true: the app flips black on white to white on black in dark mode. Set false for a photo or a screenshot, which keeps its own colours.",

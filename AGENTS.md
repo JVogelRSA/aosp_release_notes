@@ -103,7 +103,9 @@ once and report the follow-ups as merged into it.
   out figures ("2x faster", "30% less battery") unless the raw notes say they come from release
   testing, and report any you left out.
 - **Keep a release `title` out** unless the raw notes give a real headline for that build.
-  The app already shows "SolOS <version>" as the heading.
+  The app already shows "SolOS <version>" as the heading. The one exception is a release with
+  `features` (below): there the title is the window's heading, so give a short plain one,
+  "What's new in 10.35", 40 characters or fewer.
 
 ## Feature cards
 
