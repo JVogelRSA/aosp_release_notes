@@ -42,6 +42,11 @@ MAX_FEATURE_MORE = 160
 # A card's picture is small line art: 1 MB each and 4 MB for a release keep the first open quick.
 MAX_FEATURE_MEDIA_BYTES = 1024 * 1024
 MAX_FEATURE_MEDIA_BYTES_PER_RELEASE = 4 * 1024 * 1024
+# The app plays an animation at its own size up to 1024 px each way. A larger one is shrunk as
+# it is read, which leaves trails of old outlines when it moves, so none goes in the feed.
+MAX_ANIMATION_SIDE = 1024
+# With cards, the release's title is the biggest line in the window.
+MAX_FEATURED_TITLE = 40
 
 
 def version_key(version):
@@ -149,6 +154,9 @@ def check(path):
                 check_media(section["media"], items, swhere, err)
         if "features" in release:
             check_features(release["features"], sections, where, err)
+            title = release.get("title")
+            if isinstance(title, str) and len(title.strip()) > MAX_FEATURED_TITLE:
+                err(where, f"title is {len(title.strip())} characters; with features it is the window's heading, keep it to {MAX_FEATURED_TITLE}")
     return errors
 
 
@@ -182,6 +190,11 @@ def check_media(media, items, where, err):
                 err(mwhere, f"url '{url}' is not a file in this repo")
             elif local.stat().st_size > MAX_MEDIA_BYTES:
                 err(mwhere, f"'{url}' is over 8 MB; the app won't download it")
+            elif local.suffix.lower() == ".webp":
+                # An animated WebP (it has a loop count) over the size the app plays as it is.
+                canvas, loop_count = webp_info(local) or (None, None)
+                if loop_count is not None and canvas is not None and max(canvas) > MAX_ANIMATION_SIDE:
+                    err(mwhere, f"'{url}' is an animation of {canvas[0]} x {canvas[1]}; keep an animation to {MAX_ANIMATION_SIDE} px each way")
         if "type" in entry and entry["type"] not in MEDIA_TYPES:
             err(mwhere, f"type must be one of {sorted(MEDIA_TYPES)}")
         if "alt" in entry and not non_empty_string(entry["alt"]):
@@ -267,6 +280,8 @@ def check_feature_media(entry, mwhere, err):
         err(mwhere, "width and height required, whole numbers of pixels")
     elif width != height:
         err(mwhere, f"a card's picture is square; this one is {width} x {height}")
+    elif width > MAX_ANIMATION_SIDE:
+        err(mwhere, f"a card's picture is {MAX_ANIMATION_SIDE} px or smaller each way (800 is the size to make); this one is {width} x {height}")
     url = entry.get("url")
     if not (isinstance(url, str) and MEDIA_URL.match(url)):
         err(mwhere, "url required: https://… or a path in this repo such as media/10.35/name.webp")

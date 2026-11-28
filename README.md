@@ -48,12 +48,16 @@ It keeps the last good copy, so devices that loaded the notes once can still see
 - **Section types:** `important`, `new`, `improvements` and `fixes` are shown in that order.
   Any other type is shown after them, under its own `title`, so you can add one without an app
   update. Leave out sections that would be empty.
-- **`title`** on a release is optional. When set, it's shown under the version.
+- **`title`** on a release is optional. When set, it's shown under the version. On a release
+  with `features` (below) it becomes the heading of the Release notes window, with the version
+  and date as the small line under it: give one there, 40 characters or fewer ("What's new in
+  10.35").
 - **`media`** on a section is optional: pictures shown in that section, read by Software
   Updater from 10.35 (older apps ignore it). An animated WebP plays and a tap pauses it; a GIF,
   PNG or JPEG works too. Put the files under `media/<release>/` in this repo and give the path,
   or give an https URL. Keep each under 8 MB, and use a new file name for a changed picture
-  (devices cache by URL).
+  (devices cache by URL). An animation is 1024 px or smaller each way (the app plays it at its
+  own size; a larger one is shrunk and smears when it moves).
 
   ```json
   { "type": "new", "title": "What's New",
@@ -107,8 +111,11 @@ It keeps the last good copy, so devices that loaded the notes once can still see
   - Lines 10 px or thicker. Few words inside the picture, 80 px or taller.
   - One idea per loop, 4 to 8 seconds, about 15 frames a second.
   - **It starts on the finished state, holds it about a second, resets, plays the action and
-    ends on the finished state.** The first frame is what shows before it plays, with
-    animations off and with Battery Saver on.
+    ends on the finished state.** The first frame is what shows before it plays, when a loop
+    rests (after a minute; 20 seconds on Battery Saver) and with animations off. It has to
+    say what the feature is by itself: keep the pen, the finger or an arrow in it.
+  - Keep the bottom-right corner (about 140 x 140 px) clear: a round play mark sits there on a
+    picture that is not moving.
   - Crop tight to the control. Never a whole screen shrunk down.
   - A release with nothing to show needs no `features`: it is the plain list.
 - **Compatibility:** adding optional fields or new section types keeps `schemaVersion` 1. A
