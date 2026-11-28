@@ -105,6 +105,25 @@ once and report the follow-ups as merged into it.
 - **Keep a release `title` out** unless the raw notes give a real headline for that build.
   The app already shows "SolOS <version>" as the heading.
 
+## Feature cards
+
+A release may carry `features`: the 2 to 6 things most worth showing, each as a card with a
+looping picture (`README.md` has the fields and the picture rules). Add them only when a
+person asks for cards for that release and the pictures exist; never invent a picture path.
+
+- Write every line in `sections` first, as usual. A card never replaces a line.
+- Pick features a customer can **see**: a gesture, a new screen, a setting that moves
+  something. A fix or a speed-up is a line, not a card.
+- `title`: the name a customer would use, 2 or 3 words ("Quick menu", "Lock screen clock").
+- `text`: one sentence, what they can now do, 60 characters or fewer. It may shorten the
+  line it covers; it may not say more than that line does.
+- `more`: where to find it or the switch for it, when the line says so ("Find it in
+  Customization.").
+- `covers`: copy the line from `sections` exactly. Change the line later and the validator
+  fails until `covers` is changed with it.
+- Point releases and builds with nothing visual get no `features`.
+- In your report, list the cards and which line each one covers.
+
 ## Adding a device or channel
 
 Create `v1/<device>/<channel>.json` with the same top-level fields as `v1/jagar/alpha.json`.

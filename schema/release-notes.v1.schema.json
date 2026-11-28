@@ -45,6 +45,80 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/$defs/section" }
+        },
+        "features": {
+          "description": "Optional feature cards: the top 1 to 6 things in this release, each shown as a looping picture with a short name and one sentence (Software Updater with release notes cards; older apps ignore the field). Sections stay complete: every feature's line is still in sections, named by covers.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/feature" }
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "required": ["title", "text", "covers"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "The card's name: 2 or 3 words.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "text": {
+          "description": "One sentence saying what the customer can now do.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "more": {
+          "description": "Optional. One more short line, shown only when the card is opened: where to find it, the switch for it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "covers": {
+          "description": "The exact text of the one line in this release's sections that this card stands for. The app leaves that line out of the list under the cards; older apps show it as a plain line.",
+          "type": "string",
+          "minLength": 1
+        },
+        "media": { "$ref": "#/$defs/featureMedia" }
+      }
+    },
+    "featureMedia": {
+      "description": "A card's picture: a square animated WebP, black lines on white, that starts and ends on the finished state and loops forever. At most 1 MB, and 4 MB for all the cards of a release.",
+      "type": "object",
+      "required": ["url", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "description": "An https URL, or a path in this repo (for example media/10.35/quick-menu.webp). Use a new file name for a changed picture: devices cache by URL.",
+          "type": "string",
+          "pattern": "^(https://[^/\\s]+/\\S*|(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)\\S+)$"
+        },
+        "type": {
+          "description": "Optional. The app shows the card without a picture when it can't show the type.",
+          "enum": ["webp", "gif", "png", "jpg", "jpeg", "image"]
+        },
+        "alt": {
+          "description": "What the picture shows, read by screen readers when the card is opened.",
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "description": "Pixel width: 800 for a card.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "Pixel height: equal to width.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "invert_in_dark": {
+          "description": "Default true: the app flips black on white to white on black in dark mode. Set false for a photo or a screenshot, which keeps its own colours.",
+          "type": "boolean"
         }
       }
     },

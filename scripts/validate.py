@@ -12,6 +12,7 @@ import datetime
 import json
 import pathlib
 import re
+import struct
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -29,6 +30,18 @@ MEDIA_FIELDS = {"url", "type", "alt", "after_item", "width", "height"}
 MAX_MEDIA = 4
 # The app refuses a picture over 8 MB.
 MAX_MEDIA_BYTES = 8 * 1024 * 1024
+# Feature cards ("features" on a release): the top 1 to 6 things in a build, each a short name,
+# one sentence and a looping picture. Software Updater from the release-notes-cards build shows
+# them as cards; older apps ignore the field and show the plain lines in the sections.
+FEATURE_FIELDS = {"title", "text", "more", "covers", "media"}
+FEATURE_MEDIA_FIELDS = {"url", "type", "alt", "width", "height", "invert_in_dark"}
+MAX_FEATURES = 6
+MAX_FEATURE_TITLE = 24
+MAX_FEATURE_TEXT = 60
+MAX_FEATURE_MORE = 160
+# A card's picture is small line art: 1 MB each and 4 MB for a release keep the first open quick.
+MAX_FEATURE_MEDIA_BYTES = 1024 * 1024
+MAX_FEATURE_MEDIA_BYTES_PER_RELEASE = 4 * 1024 * 1024
 
 
 def version_key(version):
@@ -134,6 +147,8 @@ def check(path):
                 err(swhere, "every item must be a non-empty string")
             if "media" in section:
                 check_media(section["media"], items, swhere, err)
+        if "features" in release:
+            check_features(release["features"], sections, where, err)
     return errors
 
 
@@ -182,6 +197,124 @@ def check_media(media, items, where, err):
         for dim in ("width", "height"):
             if dim in entry and not (is_int(entry[dim]) and entry[dim] > 0):
                 err(mwhere, f"{dim} must be a whole number of pixels")
+
+
+def check_features(features, sections, where, err):
+    if not isinstance(features, list) or not features:
+        err(where, "features, when present, must be a non-empty list")
+        return
+    if len(features) > MAX_FEATURES:
+        err(where, f"features has {len(features)} entries; the app shows at most {MAX_FEATURES} cards")
+    lines = [
+        item.strip()
+        for section in sections if isinstance(section, dict)
+        for item in (section.get("items") if isinstance(section.get("items"), list) else [])
+        if isinstance(item, str)
+    ]
+    covered = {}
+    total_bytes = 0
+    for k, feature in enumerate(features):
+        fwhere = f"{where} features[{k}]"
+        if not isinstance(feature, dict):
+            err(fwhere, "must be an object")
+            continue
+        unknown = set(feature) - FEATURE_FIELDS
+        if unknown:
+            err(fwhere, f"unknown field(s) {sorted(unknown)}")
+        for field, limit, needed in (("title", MAX_FEATURE_TITLE, True), ("text", MAX_FEATURE_TEXT, True), ("more", MAX_FEATURE_MORE, False)):
+            if field not in feature and not needed:
+                continue
+            value = feature.get(field)
+            if not non_empty_string(value):
+                err(fwhere, f"{field} {'required' if needed else 'must be a non-empty string when present'}")
+            elif len(value.strip()) > limit:
+                err(fwhere, f"{field} is {len(value.strip())} characters; keep it to {limit} or fewer")
+        covers = feature.get("covers")
+        if not non_empty_string(covers):
+            err(fwhere, "covers required: the exact text of the line in sections this card stands for")
+        else:
+            count = lines.count(covers.strip())
+            if count == 0:
+                err(fwhere, "covers matches no line in this release's sections; copy the line exactly")
+            elif count > 1:
+                err(fwhere, "covers matches more than one line in this release's sections")
+            if covers.strip() in covered:
+                err(fwhere, f"covers the same line as features[{covered[covers.strip()]}]")
+            covered.setdefault(covers.strip(), k)
+        if "media" in feature:
+            total_bytes += check_feature_media(feature["media"], f"{fwhere} media", err)
+    if total_bytes > MAX_FEATURE_MEDIA_BYTES_PER_RELEASE:
+        err(where, f"feature pictures add up to {total_bytes} bytes; keep a release's cards under 4 MB")
+
+
+def check_feature_media(entry, mwhere, err):
+    """One picture for a card. Returns its size in bytes when it is a file in this repo, else 0."""
+    if not isinstance(entry, dict):
+        err(mwhere, "must be an object (one picture, not a list)")
+        return 0
+    unknown = set(entry) - FEATURE_MEDIA_FIELDS
+    if unknown:
+        err(mwhere, f"unknown field(s) {sorted(unknown)} (after_item is for section pictures only)")
+    if "type" in entry and entry["type"] not in MEDIA_TYPES:
+        err(mwhere, f"type must be one of {sorted(MEDIA_TYPES)}")
+    if "alt" in entry and not non_empty_string(entry["alt"]):
+        err(mwhere, "alt, when present, must be a non-empty string")
+    if "invert_in_dark" in entry and not isinstance(entry["invert_in_dark"], bool):
+        err(mwhere, "invert_in_dark must be true or false")
+    width, height = entry.get("width"), entry.get("height")
+    sized = is_int(width) and is_int(height) and width > 0 and height > 0
+    if not sized:
+        err(mwhere, "width and height required, whole numbers of pixels")
+    elif width != height:
+        err(mwhere, f"a card's picture is square; this one is {width} x {height}")
+    url = entry.get("url")
+    if not (isinstance(url, str) and MEDIA_URL.match(url)):
+        err(mwhere, "url required: https://… or a path in this repo such as media/10.35/name.webp")
+        return 0
+    if url.startswith("https://"):
+        return 0
+    local = (ROOT / url).resolve()
+    if ROOT not in local.parents:
+        err(mwhere, f"url '{url}' points outside this repo")
+        return 0
+    if not local.is_file():
+        err(mwhere, f"url '{url}' is not a file in this repo")
+        return 0
+    size = local.stat().st_size
+    if size > MAX_FEATURE_MEDIA_BYTES:
+        err(mwhere, f"'{url}' is {size} bytes; keep a card's picture to 1 MB or less")
+    if local.suffix.lower() == ".webp":
+        info = webp_info(local)
+        if info is None:
+            err(mwhere, f"'{url}' is not a WebP file the validator can read")
+        else:
+            canvas, loop_count = info
+            if sized and canvas is not None and canvas != (width, height):
+                err(mwhere, f"'{url}' is {canvas[0]} x {canvas[1]}, not the {width} x {height} the entry says")
+            if loop_count not in (None, 0):
+                err(mwhere, f"'{url}' is saved to play {loop_count} time(s); save it to loop forever (loop count 0)")
+    return size
+
+
+def webp_info(path):
+    """(canvas (width, height) or None, loop count or None for a still) of a WebP file; None if it isn't one."""
+    data = path.read_bytes()
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    canvas = loop_count = None
+    offset = 12
+    while offset + 8 <= len(data):
+        tag = data[offset:offset + 4]
+        size = struct.unpack("<I", data[offset + 4:offset + 8])[0]
+        body = data[offset + 8:offset + 8 + size]
+        if tag == b"VP8X" and len(body) >= 10:
+            canvas = (int.from_bytes(body[4:7], "little") + 1, int.from_bytes(body[7:10], "little") + 1)
+        elif tag == b"ANIM" and len(body) >= 6:
+            loop_count = struct.unpack("<H", body[4:6])[0]
+        elif tag in (b"ANMF", b"VP8 ", b"VP8L"):
+            break
+        offset += 8 + size + (size & 1)
+    return canvas, loop_count
 
 
 def main(argv):
