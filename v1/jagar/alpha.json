@@ -31,7 +31,8 @@
             "Mic enhancer makes your voice louder and crisper in every app and lowers background noise in recordings; it is on by default, and you can turn it or its noise reduction off in Settings > Sound > Sound enhancement > Mic enhancer.",
             "Wireless Doctor, a new page in Settings, checks your Wi-Fi and Bluetooth connections and helps fix them, for example by reconnecting Wi-Fi or opening a network’s sign-in page.",
             "Standby & background sync, in Settings > Battery, lets you choose how long Wi-Fi stays on after your tablet sleeps and how often it syncs in the background.",
-            "Install an update from a file: tap Install from a file in the menu of Daylight Updates, or share or open the .zip file with Daylight Updates."
+            "Install an update from a file: tap Install from a file in the menu of Daylight Updates, or share or open the .zip file with Daylight Updates.",
+            "Alarms in the Clock app now ring even when your tablet is switched off: it turns itself on shortly before the alarm."
           ]
         },
         {
@@ -40,7 +41,7 @@
           "items": [
             "Your tablet uses less battery while it sleeps.",
             "Software Update is now called Daylight Updates, with plainer words.",
-            "Release notes have a new look: the main changes come first as cards, and a tap opens one.",
+            "Release notes have a new look, with the full text on every card: the main changes come first as cards, and a tap opens one.",
             "Update downloads pick up again by themselves after a Wi-Fi drop.",
             "With Install updates automatically on, updates can now install overnight while your tablet isn’t charging, as long as it has enough battery.",
             "Your tablet won’t restart for an automatic update in the hours before an alarm.",
@@ -67,7 +68,8 @@
             "Other apps use Android’s standard font again, while Daylight’s own screens keep the Arizona font.",
             "Auto-brightness follows changes in light more quickly.",
             "Alpha builds show a small build label in the bottom-left corner, in screenshots too; you can turn it off in Settings > System.",
-            "An update keeps the screen size you chose."
+            "An update keeps the screen size you chose.",
+            "A new dictation service that turns speech into text is built in, ready for upcoming apps; no app uses it yet."
           ]
         },
         {
@@ -86,7 +88,6 @@
           "items": [
             "The orange button may not wake your tablet after it has been asleep for a while; press the power button instead.",
             "The first Settings search after a restart can come back empty; search again.",
-            "Choosing a lock screen layout, and the Alarm, Timer and control shortcuts, need the newest Home; if you don’t see them, update Home in the Store.",
             "In Wireless Doctor, the Universal Anycasting switch and its options don’t do anything yet."
           ]
         }
