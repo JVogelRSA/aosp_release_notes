@@ -5,7 +5,7 @@ Standard library only, so it runs anywhere CI or a laptop has Python 3. It enfor
 same rules as schema/release-notes.v1.schema.json plus the ones a JSON Schema can't
 express: file name and folder match the content, versions are unique and newest first.
 
-Usage: scripts/validate.py [files...]   (defaults to every v1/*/*.json)
+Usage: scripts/validate.py [files...]   (defaults to every v1/*/*.json except the ui-*.json word files)
 """
 
 import datetime
@@ -333,7 +333,8 @@ def webp_info(path):
 
 
 def main(argv):
-    paths = [pathlib.Path(a).resolve() for a in argv] or sorted(ROOT.glob("v1/*/*.json"))
+    # ui-<channel>.json files hold words for the app (strings), not release notes: they are not checked here
+    paths = [pathlib.Path(a).resolve() for a in argv] or sorted(p for p in ROOT.glob("v1/*/*.json") if not p.name.startswith("ui-"))
     if not paths:
         print("no release notes files found under v1/", file=sys.stderr)
         return 1
