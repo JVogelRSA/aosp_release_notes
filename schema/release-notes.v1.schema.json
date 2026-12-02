@@ -45,6 +45,82 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/$defs/section" }
+        },
+        "features": {
+          "description": "Optional feature cards: the top 1 to 6 things in this release, each shown as a looping picture with a short name and one sentence (Software Updater with release notes cards; older apps ignore the field). Sections stay complete: every feature's line is still in sections, named by covers.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "$ref": "#/$defs/feature" }
+        }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "required": ["title", "text", "covers"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "The card's name: 2 or 3 words.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "text": {
+          "description": "One sentence saying what the customer can now do.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "more": {
+          "description": "Optional. One more short line, shown only when the card is opened: where to find it, the switch for it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "covers": {
+          "description": "The exact text of the one line in this release's sections that this card stands for. The app leaves that line out of the list under the cards; older apps show it as a plain line.",
+          "type": "string",
+          "minLength": 1
+        },
+        "media": { "$ref": "#/$defs/featureMedia" }
+      }
+    },
+    "featureMedia": {
+      "description": "A card's picture: a square animated WebP, black lines on white, that starts and ends on the finished state and loops forever. At most 1 MB, and 4 MB for all the cards of a release.",
+      "type": "object",
+      "required": ["url", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "description": "An https URL, or a path in this repo (for example media/10.35/quick-menu.webp). Use a new file name for a changed picture: devices cache by URL.",
+          "type": "string",
+          "pattern": "^(https://[^/\\s]+/\\S*|(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)\\S+)$"
+        },
+        "type": {
+          "description": "Optional. The app shows the card without a picture when it can't show the type.",
+          "enum": ["webp", "gif", "png", "jpg", "jpeg", "image"]
+        },
+        "alt": {
+          "description": "What the picture shows, read by screen readers when the card is opened.",
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "description": "Pixel width: 800 for a card.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "height": {
+          "description": "Pixel height: equal to width.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "invert_in_dark": {
+          "description": "Default true: the app flips black on white to white on black in dark mode. Set false for a photo or a screenshot, which keeps its own colours.",
+          "type": "boolean"
         }
       }
     },
@@ -62,8 +138,50 @@
           "type": "array",
           "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
+        },
+        "media": {
+          "description": "Optional pictures shown in the section (Software Updater from 10.35; older apps ignore the field). A sibling of items, never objects inside items: older apps read items as strings only and would drop an object item's words. At most 4 are shown.",
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/media" }
         }
       }
+    },
+    "media": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "description": "An https URL, or a path in this repo (for example media/10.35/note-overlay.webp), read from the same raw.githubusercontent.com base as the notes. Use a new file name for a changed picture: devices cache by URL. At most 8 MB.",
+          "type": "string",
+          "pattern": "^(https://[^/\\s]+/\\S*|(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)\\S+)$"
+        },
+        "type": {
+          "description": "Optional. The app skips an entry whose type it can't show, so a newer type can be added for newer apps.",
+          "enum": ["webp", "gif", "png", "jpg", "jpeg", "image"]
+        },
+        "alt": {
+          "description": "Shown under the picture and read by screen readers.",
+          "type": "string",
+          "minLength": 1
+        },
+        "after_item": {
+          "description": "0-based index of the item the picture follows. Missing, or past the last item: after the last item.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "description": "Pixel width. With height, keeps the picture's space free while it loads.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "description": "Pixel height. Give both width and height, or neither.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "dependentRequired": { "width": ["height"], "height": ["width"] }
     }
   }
 }

@@ -48,7 +48,76 @@ It keeps the last good copy, so devices that loaded the notes once can still see
 - **Section types:** `important`, `new`, `improvements` and `fixes` are shown in that order.
   Any other type is shown after them, under its own `title`, so you can add one without an app
   update. Leave out sections that would be empty.
-- **`title`** on a release is optional. When set, it's shown under the version.
+- **`title`** on a release is optional. When set, it's shown under the version. On a release
+  with `features` (below) it becomes the heading of the Release notes window, with the version
+  and date as the small line under it: give one there, 40 characters or fewer ("What's new in
+  10.35").
+- **`media`** on a section is optional: pictures shown in that section, read by Software
+  Updater from 10.35 (older apps ignore it). An animated WebP plays and a tap pauses it; a GIF,
+  PNG or JPEG works too. Put the files under `media/<release>/` in this repo and give the path,
+  or give an https URL. Keep each under 8 MB, and use a new file name for a changed picture
+  (devices cache by URL). An animation is 1024 px or smaller each way (the app plays it at its
+  own size; a larger one is shrunk and smears when it moves).
+
+  ```json
+  { "type": "new", "title": "What's New",
+    "items": ["Note Overlay: pull the corner down to write a note", "…"],
+    "media": [{ "url": "media/10.35/note-overlay.webp", "type": "webp",
+                "alt": "Pulling the corner down", "after_item": 0, "width": 800, "height": 600 }] }
+  ```
+
+  `after_item` is the 0-based item the picture follows (leave it out to put it last). `width`
+  and `height` (both or neither) keep its space free while it loads. At most 4 per section.
+  Media goes beside `items`, never inside it: older apps read items as plain strings and would
+  drop the words of an item written as an object.
+- **`features`** on a release is optional: the top 1 to 6 things in that build, shown as
+  **cards** at the top of the Release notes window. A card is a square looping picture, a short
+  name and one sentence; a tap opens it large. Software Updater shows them from the build that
+  carries the cards; older apps ignore the field and show the plain list.
+
+  ```json
+  "features": [
+    { "title": "Quick menu",
+      "text": "Pull down near the top-right corner to open it.",
+      "more": "Find it in Customization.",
+      "covers": "Pull down near the top-right corner of the screen to open the quick menu.",
+      "media": { "url": "media/10.35/quick-menu.webp", "type": "webp",
+                 "alt": "A finger pulls down from the top-right corner and the quick menu opens",
+                 "width": 800, "height": 800 } }
+  ]
+  ```
+
+  - `title`: the card's name, 2 or 3 words, 24 characters or fewer.
+  - `text`: one sentence, 60 characters or fewer.
+  - `more` (optional): one more line, shown only when the card is opened. 160 characters or fewer.
+  - `covers`: the **exact text** of the one line in `sections` that this card stands for.
+    `sections` stay complete, so older apps show that line; the cards window leaves it out of
+    the list under the cards. The validator fails when `covers` matches no line or two cards
+    cover the same line, so a reworded line is caught.
+  - `media`: one picture (not a list), with `url`, `width` and `height`; `type` and `alt` as for
+    section pictures. `"invert_in_dark": false` keeps a photo or screenshot as it is in dark
+    mode; left out, the app flips black on white to white on black.
+  - The cards go to the update that is waiting on the tablet, else the installed build, else
+    the newest release. Other releases show as plain lists.
+  - **Timing:** the app on the tablet before the update is the one that shows the notes before
+    install. The first build that carries the cards therefore shows its own cards only after
+    it is installed.
+
+  **The picture** (rules for whoever makes one):
+  - Animated WebP, **800 x 800**, saved to loop forever. 1 MB or less; 4 MB for all the cards
+    of one release.
+  - **Black lines on a white background, nothing else.** No greys that carry meaning, no
+    colour: the DC-1's screen is monochrome and the app flips the picture in dark mode.
+  - Lines 10 px or thicker. Few words inside the picture, 80 px or taller.
+  - One idea per loop, 4 to 8 seconds, about 15 frames a second.
+  - **It starts on the finished state, holds it about a second, resets, plays the action and
+    ends on the finished state.** The first frame is what shows before it plays, when a loop
+    rests (after a minute; 20 seconds on Battery Saver) and with animations off. It has to
+    say what the feature is by itself: keep the pen, the finger or an arrow in it.
+  - Keep the bottom-right corner (about 140 x 140 px) clear: a round play mark sits there on a
+    picture that is not moving.
+  - Crop tight to the control. Never a whole screen shrunk down.
+  - A release with nothing to show needs no `features`: it is the plain list.
 - **Compatibility:** adding optional fields or new section types keeps `schemaVersion` 1. A
   change that old apps can't read goes in a new `v2/` folder; leave `v1/` in place for devices
   that haven't updated.
