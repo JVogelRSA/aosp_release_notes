@@ -100,7 +100,8 @@
             "The orange button may not wake your tablet after it has been asleep for a while; press the power button instead.",
             "The first Settings search after a restart can come back empty; search again.",
             "In Wireless Doctor, the Universal Anycasting switch and its options don’t do anything yet.",
-            "Changing the system language sets the on-screen keyboard to the new Daylight keyboard again."
+            "Changing the system language sets the on-screen keyboard to the new Daylight keyboard again.",
+            "The AI overlay can stop the first time you open Ask Anything after this update on a tablet that was erased or came from a customer build; open it again and it works."
           ]
         }
       ],
