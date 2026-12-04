@@ -39,9 +39,16 @@ MAX_FEATURES = 6
 MAX_FEATURE_TITLE = 24
 MAX_FEATURE_TEXT = 60
 MAX_FEATURE_MORE = 160
-# A card's picture is small line art: 1 MB each and 4 MB for a release keep the first open quick.
+# A card's picture is a short loop: 1 MB each and 4 MB for a release keep the first open quick.
 MAX_FEATURE_MEDIA_BYTES = 1024 * 1024
 MAX_FEATURE_MEDIA_BYTES_PER_RELEASE = 4 * 1024 * 1024
+# A card's animation is a short loop: 3 to 8 seconds. Every loop on screen is decoded on one
+# shared thread in the app, which plays slow instead of skipping frames, so a frame stays up
+# 50 ms or longer (20 frames a second at most) and a loop has 150 stored frames at most.
+MIN_FEATURE_LOOP_MS = 3000
+MAX_FEATURE_LOOP_MS = 8000
+MIN_FEATURE_FRAME_MS = 50
+MAX_FEATURE_FRAMES = 150
 # The app plays an animation at its own size up to 1024 px each way. A larger one is shrunk as
 # it is read, which leaves trails of old outlines when it moves, so none goes in the feed.
 MAX_ANIMATION_SIDE = 1024
@@ -192,7 +199,7 @@ def check_media(media, items, where, err):
                 err(mwhere, f"'{url}' is over 8 MB; the app won't download it")
             elif local.suffix.lower() == ".webp":
                 # An animated WebP (it has a loop count) over the size the app plays as it is.
-                canvas, loop_count = webp_info(local) or (None, None)
+                canvas, loop_count, _ = webp_info(local) or (None, None, None)
                 if loop_count is not None and canvas is not None and max(canvas) > MAX_ANIMATION_SIDE:
                     err(mwhere, f"'{url}' is an animation of {canvas[0]} x {canvas[1]}; keep an animation to {MAX_ANIMATION_SIDE} px each way")
         if "type" in entry and entry["type"] not in MEDIA_TYPES:
@@ -301,35 +308,67 @@ def check_feature_media(entry, mwhere, err):
     if local.suffix.lower() == ".webp":
         info = webp_info(local)
         if info is None:
-            err(mwhere, f"'{url}' is not a WebP file the validator can read")
+            err(mwhere, f"'{url}' is not a WebP file the validator can read (not WebP, or cut short)")
         else:
-            canvas, loop_count = info
+            canvas, loop_count, frames = info
             if sized and canvas is not None and canvas != (width, height):
                 err(mwhere, f"'{url}' is {canvas[0]} x {canvas[1]}, not the {width} x {height} the entry says")
             if loop_count not in (None, 0):
                 err(mwhere, f"'{url}' is saved to play {loop_count} time(s); save it to loop forever (loop count 0)")
+            if loop_count is not None or frames:
+                check_feature_loop(frames, url, mwhere, err)
     return size
 
 
+def check_feature_loop(frames, url, mwhere, err):
+    """The timing of a card's animation. frames is how long each stored frame stays up, in ms."""
+    if not frames:
+        err(mwhere, f"'{url}' is saved as an animation but has no frames")
+        return
+    if len(frames) > MAX_FEATURE_FRAMES:
+        err(mwhere, f"'{url}' has {len(frames)} frames; keep a card's loop to {MAX_FEATURE_FRAMES} or fewer")
+    total = sum(frames)
+    if not MIN_FEATURE_LOOP_MS <= total <= MAX_FEATURE_LOOP_MS:
+        err(mwhere, f"'{url}' plays for {total / 1000:g} s; keep a card's loop between {MIN_FEATURE_LOOP_MS // 1000} and {MAX_FEATURE_LOOP_MS // 1000} seconds")
+    short = [n for n, ms in enumerate(frames, 1) if ms < MIN_FEATURE_FRAME_MS]
+    if short:
+        err(mwhere, f"'{url}' has {len(short)} frame(s) shorter than {MIN_FEATURE_FRAME_MS} ms (the first is frame {short[0]} of {len(frames)}, {frames[short[0] - 1]} ms); keep every frame {MIN_FEATURE_FRAME_MS} ms or longer, which is {1000 // MIN_FEATURE_FRAME_MS} frames a second at most")
+
+
 def webp_info(path):
-    """(canvas (width, height) or None, loop count or None for a still) of a WebP file; None if it isn't one."""
+    """What the file's chunks say about a WebP file; None if it isn't one or it is cut short.
+
+    Returns (canvas, loop count, frames): canvas is (width, height), or None when the file has
+    no VP8X chunk; loop count is None for a still; frames lists how long each stored frame of an
+    animation stays up, in ms, one entry per ANMF chunk and in file order (empty for a still).
+    """
     data = path.read_bytes()
     if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         return None
+    # The RIFF header says where the file's chunks end.
+    end = 8 + struct.unpack("<I", data[4:8])[0]
+    if end > len(data):
+        return None
     canvas = loop_count = None
+    frames = []
     offset = 12
-    while offset + 8 <= len(data):
+    while offset + 8 <= end:
         tag = data[offset:offset + 4]
         size = struct.unpack("<I", data[offset + 4:offset + 8])[0]
+        if offset + 8 + size > end:
+            return None
         body = data[offset + 8:offset + 8 + size]
         if tag == b"VP8X" and len(body) >= 10:
             canvas = (int.from_bytes(body[4:7], "little") + 1, int.from_bytes(body[7:10], "little") + 1)
         elif tag == b"ANIM" and len(body) >= 6:
             loop_count = struct.unpack("<H", body[4:6])[0]
-        elif tag in (b"ANMF", b"VP8 ", b"VP8L"):
-            break
+        elif tag == b"ANMF":
+            # 16 bytes before the frame's picture: x, y, width, height, then how long it stays up.
+            if len(body) < 16:
+                return None
+            frames.append(int.from_bytes(body[12:15], "little"))
         offset += 8 + size + (size & 1)
-    return canvas, loop_count
+    return canvas, loop_count, frames
 
 
 def main(argv):
