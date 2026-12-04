@@ -104,8 +104,12 @@ It keeps the last good copy, so devices that loaded the notes once can still see
     it is installed.
 
   **The picture** (rules for whoever makes one). It is a short loop of the feature being
-  used: the real screen recorded from a tablet, or a line drawing. The validator checks the
-  first two rules; the rest are checked by eye.
+  used: the real screen recorded from a tablet, or a line drawing. The validator reads the
+  file's header and frame times only: square, the size the entry says and 1024 px or smaller,
+  saved to loop forever, 1 MB or less (4 MB a release), 3 to 8 seconds, no frame under 50 ms,
+  150 frames at most. It cannot see the picture. The tool that makes the loops checks what a
+  script can of the rest (800 x 800, grey only, first frame = last frame) before a file comes
+  here; everything else is checked by eye.
   - Animated WebP, **800 x 800**, saved to loop forever. 1 MB or less; 4 MB for all the cards
     of one release.
   - One idea per loop, **3 to 8 seconds** (4 to 6 is best). No frame shorter than 50 ms and
@@ -131,7 +135,8 @@ It keeps the last good copy, so devices that loaded the notes once can still see
     is not moving. Keep the control the card is about out of that corner.
   - **Dark mode:** the app flips the picture, black on white to white on black. Keep any
     empty background exact white, so it flips to exact black. Set `"invert_in_dark": false`
-    only when a wallpaper or a photo is in the picture.
+    only when a wallpaper or a photo is in the picture, or the picture is a shaded 3D render:
+    those turn into a negative when flipped.
   - **Name the file after its content:** `media/<release>/<name>-<hash>.webp`, where the hash is
     the first 8 characters of the file's SHA-256 (`shasum -a 256 card.webp | cut -c1-8`). A
     tablet never fetches a file name it already has, so a changed picture under an old name
@@ -142,7 +147,8 @@ It keeps the last good copy, so devices that loaded the notes once can still see
     entries, Wi-Fi names or photos in view, and look at every frame before the pull request.
   - To encode from numbered PNG frames, with `img2webp` from the `webp` tools:
     `img2webp -loop 0 -mixed -d 67 -q 75 -m 4 frame-*.png -o card.webp`. `-mixed` picks
-    lossless or lossy for each frame; `-d` is the time a frame stays up, in ms.
+    lossless or lossy for each frame; `-d` is the time a frame stays up, in ms. Number the
+    frames with leading zeros (`frame-000.png`), or frame 10 sorts before frame 2.
   - A release with nothing to show needs no `features`: it is the plain list.
 - **Compatibility:** adding optional fields or new section types keeps `schemaVersion` 1. A
   change that old apps can't read goes in a new `v2/` folder; leave `v1/` in place for devices

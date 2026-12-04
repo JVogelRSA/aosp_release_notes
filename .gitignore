@@ -1,2 +1,5 @@
 # Raw, unreviewed release notes handed in for conversion (see AGENTS.md).
 drafts/
+
+# Left behind by scripts/test_validate.py.
+__pycache__/

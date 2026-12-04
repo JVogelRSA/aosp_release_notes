@@ -198,10 +198,14 @@ def check_media(media, items, where, err):
             elif local.stat().st_size > MAX_MEDIA_BYTES:
                 err(mwhere, f"'{url}' is over 8 MB; the app won't download it")
             elif local.suffix.lower() == ".webp":
-                # An animated WebP (it has a loop count) over the size the app plays as it is.
-                canvas, loop_count, _ = webp_info(local) or (None, None, None)
-                if loop_count is not None and canvas is not None and max(canvas) > MAX_ANIMATION_SIDE:
-                    err(mwhere, f"'{url}' is an animation of {canvas[0]} x {canvas[1]}; keep an animation to {MAX_ANIMATION_SIDE} px each way")
+                info = webp_info(local)
+                if info is None:
+                    err(mwhere, f"'{url}' is not a WebP file the validator can read (not WebP, cut short, or its header gives the wrong length)")
+                else:
+                    # An animated WebP (it has a loop count or frames) over the size the app plays as it is.
+                    canvas, loop_count, frames = info
+                    if (loop_count is not None or frames) and canvas is not None and max(canvas) > MAX_ANIMATION_SIDE:
+                        err(mwhere, f"'{url}' is an animation of {canvas[0]} x {canvas[1]}; keep an animation to {MAX_ANIMATION_SIDE} px each way")
         if "type" in entry and entry["type"] not in MEDIA_TYPES:
             err(mwhere, f"type must be one of {sorted(MEDIA_TYPES)}")
         if "alt" in entry and not non_empty_string(entry["alt"]):
@@ -308,13 +312,15 @@ def check_feature_media(entry, mwhere, err):
     if local.suffix.lower() == ".webp":
         info = webp_info(local)
         if info is None:
-            err(mwhere, f"'{url}' is not a WebP file the validator can read (not WebP, or cut short)")
+            err(mwhere, f"'{url}' is not a WebP file the validator can read (not WebP, cut short, or its header gives the wrong length)")
         else:
             canvas, loop_count, frames = info
             if sized and canvas is not None and canvas != (width, height):
                 err(mwhere, f"'{url}' is {canvas[0]} x {canvas[1]}, not the {width} x {height} the entry says")
             if loop_count not in (None, 0):
                 err(mwhere, f"'{url}' is saved to play {loop_count} time(s); save it to loop forever (loop count 0)")
+            if frames and loop_count is None:
+                err(mwhere, f"'{url}' has frames but no loop count (no ANIM chunk); save it as an animation that loops forever")
             if loop_count is not None or frames:
                 check_feature_loop(frames, url, mwhere, err)
     return size
@@ -336,7 +342,8 @@ def check_feature_loop(frames, url, mwhere, err):
 
 
 def webp_info(path):
-    """What the file's chunks say about a WebP file; None if it isn't one or it is cut short.
+    """What the file's chunks say about a WebP file; None if it isn't one, it is cut short, or
+    its header gives another length than the file has (a reader stops where the header says).
 
     Returns (canvas, loop count, frames): canvas is (width, height), or None when the file has
     no VP8X chunk; loop count is None for a still; frames lists how long each stored frame of an
@@ -345,9 +352,10 @@ def webp_info(path):
     data = path.read_bytes()
     if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         return None
-    # The RIFF header says where the file's chunks end.
+    # The RIFF header says where the file's chunks end. A length that is too short would hide
+    # every chunk after it from the checks here, so only the file's real length is taken.
     end = 8 + struct.unpack("<I", data[4:8])[0]
-    if end > len(data):
+    if end != len(data):
         return None
     canvas = loop_count = None
     frames = []

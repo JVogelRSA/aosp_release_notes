@@ -40,7 +40,8 @@ def u24(value):
 def loop_webp(frames, side=800, loop_count=0, pad=0):
     """An animated WebP of side x side. frames is how long each frame stays up, in ms."""
     chunks = chunk(b"VP8X", bytes([0x02, 0, 0, 0]) + u24(side - 1) + u24(side - 1))
-    chunks += chunk(b"ANIM", bytes(4) + struct.pack("<H", loop_count))
+    if loop_count is not None:  # None leaves the ANIM chunk out
+        chunks += chunk(b"ANIM", bytes(4) + struct.pack("<H", loop_count))
     for ms in frames:
         # x, y, width - 1, height - 1, duration, flags, then the frame's picture
         chunks += chunk(b"ANMF", u24(0) + u24(0) + u24(0) + u24(0) + u24(ms) + b"\0" + chunk(b"VP8L", PIXEL))
@@ -119,6 +120,14 @@ class WebpInfoTest(RepoCase):
         data[last + 4:last + 8] = struct.pack("<I", 4096)
         self.assertIsNone(validate.webp_info(self.write("bad.webp", bytes(data))))
 
+    def test_a_header_length_that_is_not_the_file_length(self):
+        # A length that is too short would end the reading before any chunk, and the file
+        # would pass with nothing checked.
+        data = bytearray(loop_webp([10] * 200, side=2000, loop_count=2))
+        for length in (0, 3, 4, len(data) - 10, len(data)):
+            data[4:8] = struct.pack("<I", length)
+            self.assertIsNone(validate.webp_info(self.write("bad.webp", bytes(data))), length)
+
 
 class CardLoopTest(RepoCase):
     def test_a_good_loop_passes(self):
@@ -175,6 +184,38 @@ class CardLoopTest(RepoCase):
 
     def test_cut_short_is_an_error(self):
         self.assertOneError(self.card_errors(loop_webp(GOOD_LOOP)[:-30]), "not a WebP file the validator can read")
+
+    def test_a_wrong_header_length_is_an_error(self):
+        data = bytearray(loop_webp([10] * 200, side=2000, loop_count=2))
+        data[4:8] = struct.pack("<I", 4)
+        self.assertOneError(self.card_errors(bytes(data)), "not a WebP file the validator can read")
+
+    def test_frames_need_a_loop_count(self):
+        self.assertOneError(self.card_errors(loop_webp(GOOD_LOOP, loop_count=None)), "has frames but no loop count")
+        # Its frames are still checked.
+        errors = self.card_errors(loop_webp([67] * 20, loop_count=None))
+        self.assertEqual(len(errors), 2, errors)
+        self.assertIn("plays for 1.34 s", errors[1])
+
+
+class SectionPictureTest(RepoCase):
+    def section_errors(self, data, name="media/10.44/picture.webp"):
+        """The errors for one picture under a notes section."""
+        self.write(name, data)
+        errors = []
+        validate.check_media([{"url": name, "type": "webp", "alt": "What it shows"}], ["A line."], "section", lambda where, message: errors.append(message))
+        return errors
+
+    def test_a_still_and_a_small_loop_pass(self):
+        self.assertEqual(self.section_errors(still_webp()), [])
+        self.assertEqual(self.section_errors(loop_webp(GOOD_LOOP)), [])
+
+    def test_a_big_animation_is_refused(self):
+        self.assertOneError(self.section_errors(loop_webp(GOOD_LOOP, side=2000)), "is an animation of 2000 x 2000")
+        self.assertOneError(self.section_errors(loop_webp(GOOD_LOOP, side=2000, loop_count=None)), "is an animation of 2000 x 2000")
+
+    def test_cut_short_is_an_error(self):
+        self.assertOneError(self.section_errors(loop_webp(GOOD_LOOP, side=2000)[:-30]), "not a WebP file the validator can read")
 
 
 class FeedTest(RepoCase):
