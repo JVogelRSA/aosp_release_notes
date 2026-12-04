@@ -3,8 +3,143 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-04",
   "releases": [
+    {
+      "version": "1.0.18-alpha.10.43",
+      "date": "2026-12-04",
+      "title": "What's new in 10.43",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Hold an empty spot in the quick menu, or its handle, to start rearranging tiles; holding a tile still works too.",
+            "Swipe up on the quick menu while notifications are open below it to close both at once.",
+            "Running tasks, such as downloads, timers and screen recordings, now also show in the notification sheet with your other notifications."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "After you tap Send in Report a bug, the window says “Bug report initiated” and a “Packaging logs for bug report” banner stays at the bottom of the screen while the report is made; tap Hide to move it to the notification sheet.",
+            "When a bug report is sent, its “sent to the Daylight team” banner stays at the bottom of the screen until you close it.",
+            "Bug reports sent close together are each kept and sent, each with its own banner.",
+            "A bug report made while your tablet is offline says “Bug report saved” and is sent once you’re back online.",
+            "The quick menu’s Settings tile now shows its label, and the Timer tile says “Timer” instead of “None” when no timer is set.",
+            "Dragging the open notification sheet upward now stretches it slightly, and it springs back when you let go.",
+            "Banners that stay at the bottom of the screen, such as the 5% low battery warning and bug report updates, now stay visible and tappable while the quick menu is open or moving, and fade out when you tap ×.",
+            "Ongoing notices that show no progress, timer or button, such as idle background services and Wireless debugging connected, are no longer listed; to turn wireless debugging off, use Settings > System > Developer options.",
+            "The taskbar now uses the same updated Arizona Sans font as the quick menu and notification sheet."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the first swipe up for the taskbar after a restart sometimes not opening it.",
+            "Fixed the on-screen keyboard not coming back when you turn on Use on-screen keyboard while typing with a keyboard attached.",
+            "Fixed restarting a tablet that has a PIN switching a third-party keyboard back to Daylight Keyboard.",
+            "Fixed the quick menu’s Bluetooth window sometimes showing out-of-date details for nearby devices after you reopen it.",
+            "Fixed a bug report giving no answer when your tablet restarted before its logs were ready, or when packaging its logs stalled; it now says “Bug report not sent”.",
+            "Fixed the “Allow USB debugging?” prompt sometimes opening over a black screen right after a restart; it now waits until you unlock and opens over Home.",
+            "Fixed a brief flash when a banner appears, and cut-off text along the top edge of the screen while a banner shows."
+          ]
+        },
+        {
+          "type": "known_issues",
+          "title": "Known issues",
+          "items": [
+            "In the quick menu’s Wi-Fi window, after a wrong password, or Cancel while connecting, the window can keep saying “Connecting” with Join greyed out; close the window and hold Wi-Fi again.",
+            "In the quick menu’s Wi-Fi window, the eye button shows your password but doesn’t hide it again."
+          ]
+        }
+      ],
+      "features": [
+        {
+          "title": "Rearrange quick menu",
+          "text": "Hold an empty spot or the handle to rearrange tiles.",
+          "covers": "Hold an empty spot in the quick menu, or its handle, to start rearranging tiles; holding a tile still works too."
+        },
+        {
+          "title": "Swipe closes both",
+          "text": "Swipe the quick menu up to close notifications too.",
+          "covers": "Swipe up on the quick menu while notifications are open below it to close both at once."
+        },
+        {
+          "title": "Running tasks",
+          "text": "See downloads, timers and recordings in notifications.",
+          "covers": "Running tasks, such as downloads, timers and screen recordings, now also show in the notification sheet with your other notifications."
+        }
+      ]
+    },
+    {
+      "version": "1.0.18-alpha.10.42",
+      "date": "2026-12-03",
+      "sections": [
+        {
+          "type": "important",
+          "title": "Important",
+          "items": [
+            "Daylight Keyboard is now the only Daylight keyboard: the Sol keyboard and the earlier Daylight keyboard are removed, and words they learned don’t move to Daylight Keyboard.",
+            "After this update, your on-screen keyboard switches once to Daylight Keyboard, even if you had picked Gboard; a typing keyboard from another maker is kept. Gboard stays installed, so you can switch back in Settings > System > Languages & input > On-screen keyboard."
+          ]
+        },
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Hold a tile in the quick menu to start rearranging: drag tiles to new places, tap a tile’s x to remove it, or tap + to add an app or shortcut; holding Wi-Fi or Bluetooth opens its window instead.",
+            "Holding Wi-Fi or Bluetooth in the quick menu opens a new window where you can join a network or pair a device without leaving your app.",
+            "Tap Edit on the screenshot card to crop and rotate a screenshot right after taking it.",
+            "Brightness Lab is built in to help tune auto-brightness: it runs in the background with an ongoing notification and shares its brightness data with Daylight, including which app is open, unless you turn sharing off in the app."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Daylight Keyboard’s spell checker is now the one the system uses.",
+            "Notifications is now in the first quick-menu slot by default, until you change your slots.",
+            "Pop-up banners are now a single card that fades in and out, and only alarms, timers, low battery warnings and update alerts pop up; other notifications go quietly to the notification sheet.",
+            "Auto-brightness reads dim rooms more accurately, changes more smoothly instead of jumping, and keeps the frontlight on in brighter rooms than before.",
+            "Your screen no longer dims before going to sleep on its own.",
+            "Pressing the power button to sleep now fades the screen smoothly in light and dark mode, with a cleaner outline in dark mode.",
+            "A double press of the power button from sleep now keeps the screen covered until the app it opens is ready.",
+            "The on-screen keyboard now opens by itself on a Wi-Fi password dialog, unless a keyboard is attached.",
+            "The text selection menu has a new soft-shadow look and keeps Read aloud; Ask AI and Send to notebook are no longer in it.",
+            "Daylight’s own menus and screens use an updated Arizona Sans font.",
+            "Wireless Doctor has moved from the top of Settings to Settings > System > Developer options > Networking, and its unused Cast and Universal Anycasting options are removed.",
+            "Tablets without a screen lock no longer open Home early during start-up; they start the standard Android way again."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed a system restart that could happen while using the pen with your palm resting on the screen.",
+            "Fixed Bookshelf crashing when opening PDFs.",
+            "Fixed Connect or Cancel on a Wi-Fi password page in Settings sometimes closing Settings instead of connecting or going back to the Wi-Fi list.",
+            "Fixed two Files icons appearing in your app list.",
+            "Fixed long summaries in Settings, such as Standby & background sync on the Wi-Fi page, running past the edge of their card or breaking a time across two lines.",
+            "Fixed long Wi-Fi and Bluetooth names in the Settings sidebar losing the last dot of their “…”.",
+            "Fixed a press of the power button soon after waking your tablet putting it back to sleep mid-animation.",
+            "Fixed a brief white flash when you double-press the power button with no action assigned.",
+            "Fixed the notification sheet being open after you enter your PIN following Kindle, an alarm or the locked note."
+          ]
+        },
+        {
+          "type": "known_issues",
+          "title": "Known issues",
+          "items": [
+            "In the quick menu’s Wi-Fi window, after a wrong password, or Cancel while connecting, the window can keep saying “Connecting” with Join greyed out; close the window and hold Wi-Fi again.",
+            "In the quick menu’s Wi-Fi window, the eye button shows your password but doesn’t hide it again.",
+            "If you have a PIN and use a third-party keyboard that can’t run before you unlock, restarting your tablet switches the on-screen keyboard to Daylight Keyboard."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.0.18-alpha.10.40",
       "date": "2026-12-01",
