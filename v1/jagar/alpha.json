@@ -3,12 +3,11 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-06",
   "releases": [
     {
       "version": "1.0.18-alpha.10.43",
       "date": "2026-12-04",
-      "title": "What's new in 10.43",
       "sections": [
         {
           "type": "new",
@@ -54,23 +53,6 @@
             "In the quick menu’s Wi-Fi window, after a wrong password, or Cancel while connecting, the window can keep saying “Connecting” with Join greyed out; close the window and hold Wi-Fi again.",
             "In the quick menu’s Wi-Fi window, the eye button shows your password but doesn’t hide it again."
           ]
-        }
-      ],
-      "features": [
-        {
-          "title": "Rearrange quick menu",
-          "text": "Hold an empty spot or the handle to rearrange tiles.",
-          "covers": "Hold an empty spot in the quick menu, or its handle, to start rearranging tiles; holding a tile still works too."
-        },
-        {
-          "title": "Swipe closes both",
-          "text": "Swipe the quick menu up to close notifications too.",
-          "covers": "Swipe up on the quick menu while notifications are open below it to close both at once."
-        },
-        {
-          "title": "Running tasks",
-          "text": "See downloads, timers and recordings in notifications.",
-          "covers": "Running tasks, such as downloads, timers and screen recordings, now also show in the notification sheet with your other notifications."
         }
       ]
     },
