@@ -61,6 +61,13 @@ def version_key(version):
     return [int(part) for part in re.findall(r"\d+", version)]
 
 
+def internal_twin(version, previous):
+    # Internal builds read the alpha file, and the app finds a build's release by its exact version.
+    # So an internal build with the same number as an alpha build gets its own release, right under
+    # that alpha release: 1.0.18-internal.10.46 under 1.0.18-alpha.10.46.
+    return "-alpha." in previous and version == previous.replace("-alpha.", "-internal.", 1)
+
+
 def is_date(value):
     if not isinstance(value, str):
         return False
@@ -127,7 +134,7 @@ def check(path):
         if version in seen:
             err(where, "duplicate version")
         seen.add(version)
-        if previous is not None and version_key(version) >= version_key(previous):
+        if previous is not None and version_key(version) >= version_key(previous) and not internal_twin(version, previous):
             err(where, f"must be older than the release above it ({previous}); keep newest first")
         previous = version
         if not is_date(release.get("date")):
