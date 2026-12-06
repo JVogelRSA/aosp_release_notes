@@ -3,7 +3,7 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "releases": [
     {
       "version": "1.0.18-alpha.10.46",
@@ -31,6 +31,74 @@
           "items": [
             "While an update downloads or installs, the Daylight Updates screen dims after 2 minutes untouched if you set brightness by hand. Touch the screen to bring the light back.",
             "The Settings and Diagnostics screens in Daylight Updates now let your tablet sleep when no update is running."
+          ]
+        }
+      ],
+      "features": [
+        {
+          "title": "Daily sync at 3:45 AM",
+          "text": "Daily sync while asleep is at 3:45 AM, not 4:15 AM.",
+          "covers": "Your tablet’s daily Wi-Fi sync while it sleeps now runs at 3:45 AM instead of 4:15 AM. You can change it in Settings > Battery > Standby & background sync.",
+          "media": {
+            "url": "media/10.46/standby-345-1369661b.webp",
+            "type": "webp",
+            "alt": "A clock at 3:45 AM; the sleeping tablet's Wi-Fi turns on, three messages come in, and Wi-Fi turns off again",
+            "width": 800,
+            "height": 800
+          }
+        },
+        {
+          "title": "Updates screen dims",
+          "text": "After 2 minutes untouched, if brightness is set by hand.",
+          "covers": "While an update downloads or installs, the Daylight Updates screen dims after 2 minutes untouched if you set brightness by hand. Touch the screen to bring the light back.",
+          "media": {
+            "url": "media/10.46/update-dim-784b40c3.webp",
+            "type": "webp",
+            "alt": "Daylight Updates shows Installing the update; after 2 minutes untouched the light dims, and a touch brings it back",
+            "width": 800,
+            "height": 800,
+            "invert_in_dark": false
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.0.18-internal.10.46",
+      "date": "2026-12-07",
+      "title": "What's new in 10.46 internal",
+      "sections": [
+        {
+          "type": "important",
+          "title": "Important",
+          "items": [
+            "Alarms you set in the old Clock app don’t carry over to the new Clock. Open Clock and set your alarms again before you rely on them.",
+            "Your tablet’s daily Wi-Fi sync while it sleeps now runs at 3:45 AM instead of 4:15 AM. You can change it in Settings > Battery > Standby & background sync."
+          ]
+        },
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Settings and many system windows, such as pop-ups, choosing photos and app permission requests, have a new Daylight look.",
+            "A new share menu shows what you’re sharing, offers Copy and Print where they apply, and lets you pin the apps you use most. The “Open with” window is new too.",
+            "A new Clock app for alarms and timers replaces the old one.",
+            "If you used Gboard, the Daylight Keyboard can bring over the words Gboard learned: switch to the Daylight Keyboard and use its import."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "While an update downloads or installs, the Daylight Updates screen dims after 2 minutes untouched if you set brightness by hand. Touch the screen to bring the light back.",
+            "The Settings and Diagnostics screens in Daylight Updates now let your tablet sleep when no update is running."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixes for crashes in Quick Settings.",
+            "If a system app keeps crashing, your tablet resets some settings and keeps going, instead of ending on a screen that offers to erase it."
           ]
         }
       ],
