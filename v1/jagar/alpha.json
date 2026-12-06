@@ -71,7 +71,7 @@
           "type": "important",
           "title": "Important",
           "items": [
-            "Alarms you set in the old Clock app don’t carry over to the new Clock. Open Clock and set your alarms again before you rely on them.",
+            "Alarms from the old Clock app don’t carry over, so open Clock and set them again before you rely on them.",
             "Your tablet’s daily Wi-Fi sync while it sleeps now runs at 3:45 AM instead of 4:15 AM. You can change it in Settings > Battery > Standby & background sync."
           ]
         },
@@ -82,7 +82,7 @@
             "Settings and many system windows, such as pop-ups, choosing photos and app permission requests, have a new Daylight look.",
             "A new share menu shows what you’re sharing, offers Copy and Print where they apply, and lets you pin the apps you use most. The “Open with” window is new too.",
             "A new Clock app for alarms and timers replaces the old one.",
-            "If you used Gboard, the Daylight Keyboard can bring over the words Gboard learned: switch to the Daylight Keyboard and use its import."
+            "If Gboard is installed, Daylight Keyboard can bring over the words Gboard learned."
           ]
         },
         {
@@ -98,7 +98,7 @@
           "title": "Fixes",
           "items": [
             "Fixes for crashes in Quick Settings.",
-            "If a system app keeps crashing, your tablet resets some settings and keeps going, instead of ending on a screen that offers to erase it."
+            "If a system app keeps crashing, your tablet now resets some settings to their defaults instead of offering to erase the tablet."
           ]
         }
       ],
