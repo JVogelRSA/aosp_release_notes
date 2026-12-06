@@ -40,7 +40,7 @@
           "text": "Daily sync while asleep is at 3:45 AM, not 4:15 AM.",
           "covers": "Your tablet’s daily Wi-Fi sync while it sleeps now runs at 3:45 AM instead of 4:15 AM. You can change it in Settings > Battery > Standby & background sync.",
           "media": {
-            "url": "media/10.46/standby-345-83773845.webp",
+            "url": "media/10.46/standby-345-1369661b.webp",
             "type": "webp",
             "alt": "A clock at 3:45 AM; the sleeping tablet's Wi-Fi turns on, three messages come in, and Wi-Fi turns off again",
             "width": 800,
@@ -52,13 +52,51 @@
           "text": "After 2 minutes untouched, if brightness is set by hand.",
           "covers": "While an update downloads or installs, the Daylight Updates screen dims after 2 minutes untouched if you set brightness by hand. Touch the screen to bring the light back.",
           "media": {
-            "url": "media/10.46/update-dim-e8d2269e.webp",
+            "url": "media/10.46/update-dim-784b40c3.webp",
             "type": "webp",
             "alt": "Daylight Updates shows Installing the update; after 2 minutes untouched the light dims, and a touch brings it back",
             "width": 800,
             "height": 800,
             "invert_in_dark": false
           }
+        }
+      ]
+    },
+    {
+      "version": "1.0.18-alpha.10.45",
+      "date": "2026-12-05",
+      "sections": [
+        {
+          "type": "important",
+          "title": "Important",
+          "items": [
+            "Your tablet now sends Daylight short technical reports when the system or a built-in app crashes, stops responding or restarts, at each startup and after each update, to help fix problems; crashes in other apps are left out, email addresses, links and the paths of your own files are removed, and there is no switch for it in Settings.",
+            "Brightness Lab now shares more detailed brightness data with Daylight, including the hour of the day."
+          ]
+        },
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Legacy Reader can now pass its documents, highlights and scribbles to Bookshelf on its own; some annotations and files with unusual names may not come over yet."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "When you install an update, the button now says “Update now”, and Daylight Updates tells you your DC-1 does a quick restart once the update is done.",
+            "In Settings, the page with hot corners, gestures, quick menu controls and week start is now called Controls instead of System, so Settings no longer shows two System pages.",
+            "After a restart, the Home screen appears sooner once you unlock your tablet.",
+            "Brightness Lab uses less battery and does less disk work in the background."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed Settings, Settings search and the update pop-up not switching to their black-and-white high-contrast look when the light is off and warmth is above 0."
+          ]
         }
       ]
     },
