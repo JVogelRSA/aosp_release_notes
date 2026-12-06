@@ -81,7 +81,7 @@ It keeps the last good copy, so devices that loaded the notes once can still see
       "text": "Pull down near the top-right corner to open it.",
       "more": "Find it in Customization.",
       "covers": "Pull down near the top-right corner of the screen to open the quick menu.",
-      "media": { "url": "media/10.35/quick-menu.webp", "type": "webp",
+      "media": { "url": "media/10.35/quick-menu-3fa9c1d2.webp", "type": "webp",
                  "alt": "A finger pulls down from the top-right corner and the quick menu opens",
                  "width": 800, "height": 800 } }
   ]
@@ -103,20 +103,52 @@ It keeps the last good copy, so devices that loaded the notes once can still see
     install. The first build that carries the cards therefore shows its own cards only after
     it is installed.
 
-  **The picture** (rules for whoever makes one):
+  **The picture** (rules for whoever makes one). It is a short loop of the feature being
+  used: the real screen recorded from a tablet, or a line drawing. The validator reads the
+  file's header and frame times only: square, the size the entry says and 1024 px or smaller,
+  saved to loop forever, 1 MB or less (4 MB a release), 3 to 8 seconds, no frame under 50 ms,
+  150 frames at most. It cannot see the picture. The tool that makes the loops checks what a
+  script can of the rest (800 x 800, grey only, first frame = last frame) before a file comes
+  here; everything else is checked by eye.
   - Animated WebP, **800 x 800**, saved to loop forever. 1 MB or less; 4 MB for all the cards
     of one release.
-  - **Black lines on a white background, nothing else.** No greys that carry meaning, no
-    colour: the DC-1's screen is monochrome and the app flips the picture in dark mode.
-  - Lines 10 px or thicker. Few words inside the picture, 80 px or taller.
-  - One idea per loop, 4 to 8 seconds, about 15 frames a second.
-  - **It starts on the finished state, holds it about a second, resets, plays the action and
-    ends on the finished state.** The first frame is what shows before it plays, when a loop
-    rests (after a minute; 20 seconds on Battery Saver) and with animations off. It has to
-    say what the feature is by itself: keep the pen, the finger or an arrow in it.
-  - Keep the bottom-right corner (about 140 x 140 px) clear: a round play mark sits there on a
-    picture that is not moving.
-  - Crop tight to the control. Never a whole screen shrunk down.
+  - One idea per loop, **3 to 8 seconds** (4 to 6 is best). No frame shorter than 50 ms and
+    150 frames at most. Make it at 15 frames a second (67 ms a frame), or 12 (83 ms) when most
+    of the picture moves.
+  - **Three loops in a release at most; two is safer.** Every loop on screen is decoded on one
+    shared thread in the app, which plays slow rather than skipping frames. Keep the moving
+    part to about 2 seconds. A held frame costs nothing: the encoder stores a hold as one long
+    frame.
+  - **Grey only, no colour:** the DC-1's screen is monochrome. A recording of the real screen
+    keeps its greys; a drawing is black lines 10 px or thicker on white. Add no words on top
+    of a recording; in a drawing, few words, 80 px or taller.
+  - **Crop tight to the control: 400 to 480 of the tablet's screen pixels across the picture.**
+    Never a whole screen shrunk down: a card draws the picture as small as 270 px wide, and
+    a wider crop cannot be read there. The view does not move during the loop.
+  - **It starts and ends on the finished state.** Hold the finished state about 0.3 seconds,
+    cut back to before, play the action, end on the finished state and hold it about a second.
+    The first and the last frame are the same picture. The first frame shows before the loop
+    plays and with animations off; the last is where a loop rests (after a minute; 20 seconds
+    on Battery Saver). It has to say what the feature is by itself: keep the pen, the finger
+    or its mark in it.
+  - A round play mark sits in the bottom-right corner (about 140 x 140 px) of a picture that
+    is not moving. Keep the control the card is about out of that corner.
+  - **Dark mode:** the app flips the picture, black on white to white on black. Keep any
+    empty background exact white, so it flips to exact black. Set `"invert_in_dark": false`
+    only when a wallpaper or a photo is in the picture, or the picture is a shaded 3D render:
+    those turn into a negative when flipped.
+  - **Name the file after its content:** `media/<release>/<name>-<hash>.webp`, where the hash is
+    the first 8 characters of the file's SHA-256 (`shasum -a 256 card.webp | cut -c1-8`). A
+    tablet never fetches a file name it already has, so a changed picture under an old name
+    is never seen.
+  - **Nothing private on screen.** This repo is public, and every frame of a recording is
+    published with it, for good: deleting the file later leaves it in the repo's history.
+    Record on a tablet set up for it, with no real notifications, names, messages, calendar
+    entries, Wi-Fi names or photos in view, and look at every frame before the pull request.
+  - To encode from numbered PNG frames, with `img2webp` from the `webp` tools:
+    `img2webp -loop 0 -mixed -d 67 -q 75 -m 4 frame-*.png -o card.webp`. `-mixed` picks
+    lossless or lossy for each frame; `-d` is the time a frame stays up, in ms. Number the
+    frames with leading zeros (`frame-000.png`), or frame 10 sorts before frame 2.
   - A release with nothing to show needs no `features`: it is the plain list.
 - **Compatibility:** adding optional fields or new section types keeps `schemaVersion` 1. A
   change that old apps can't read goes in a new `v2/` folder; leave `v1/` in place for devices
@@ -131,7 +163,8 @@ picks the guide up automatically. People can follow the same steps by hand.
 
 1. Put raw notes under `drafts/` (ignored by git) or paste them into the chat.
 2. Add the release to `v1/<device>/<channel>.json` as `AGENTS.md` describes.
-3. Run `scripts/validate.py`. CI runs it on every pull request and on `main`.
+3. Run `scripts/validate.py`. CI runs it on every pull request and on `main`. After a change
+   to the validator itself, run `scripts/test_validate.py` too; CI runs that as well.
 4. Open a pull request and get it reviewed, including the list of dropped items. Merging
    publishes it.
 

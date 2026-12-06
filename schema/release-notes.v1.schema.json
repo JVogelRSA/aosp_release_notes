@@ -87,13 +87,13 @@
       }
     },
     "featureMedia": {
-      "description": "A card's picture: a square animated WebP, black lines on white, that starts and ends on the finished state and loops forever. At most 1 MB, and 4 MB for all the cards of a release.",
+      "description": "A card's picture: a square animated WebP, the real screen in grey or a line drawing, that starts and ends on the finished state and loops forever. 3 to 8 seconds, no frame shorter than 50 ms, at most 150 frames. At most 1 MB, and 4 MB for all the cards of a release.",
       "type": "object",
       "required": ["url", "width", "height"],
       "additionalProperties": false,
       "properties": {
         "url": {
-          "description": "An https URL, or a path in this repo (for example media/10.35/quick-menu.webp). Use a new file name for a changed picture: devices cache by URL.",
+          "description": "An https URL, or a path in this repo (for example media/10.35/quick-menu-3fa9c1d2.webp). Use a new file name for a changed picture: devices cache by URL.",
           "type": "string",
           "pattern": "^(https://[^/\\s]+/\\S*|(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)\\S+)$"
         },
