@@ -6,6 +6,78 @@
   "updatedAt": "2026-12-07",
   "releases": [
     {
+      "version": "1.1.0-beta.10.48",
+      "date": "2026-12-08",
+      "title": "1.1 beta",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Settings now shows the release you're on, such as 1.1 beta, under SolOS version; the full version number is under Build number."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "The share menu opens faster and scrolls more smoothly, and its preview shows the title of what you share.",
+            "Quick Share always has its own place at the front of the share menu.",
+            "Search in Settings now sits at the top of the left sidebar.",
+            "Key mapper and Captions fit better when the tablet is sideways.",
+            "Accounts in Account sync each have their own icon.",
+            "Display size starts from the DC-1 screen's own size, so Default looks the way it should.",
+            "Your tablet uses less battery while the screen is on: a motion sensor it never used is now off, and Light off in bright light checks the light less often."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the screen sometimes staying dim for half an hour after an app stopped keeping it on, instead of turning off.",
+            "Fixed Dark theme sometimes undoing a choice you made by hand when the tablet wakes up.",
+            "Fixed voice typing sometimes not starting."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.0-internal.10.48",
+      "date": "2026-12-08",
+      "title": "What's new in 10.48 internal",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Settings now shows the build you're on, such as 10.48 internal, under SolOS version; the full version number is under Build number."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "The share menu opens faster and scrolls more smoothly, and its preview shows the title of what you share.",
+            "Quick Share always has its own place at the front of the share menu.",
+            "Search in Settings now sits at the top of the left sidebar.",
+            "Key mapper and Captions fit better when the tablet is sideways.",
+            "Accounts in Account sync each have their own icon.",
+            "Display size starts from the DC-1 screen's own size, so Default looks the way it should.",
+            "Your tablet uses less battery while the screen is on: a motion sensor it never used is now off, and Light off in bright light checks the light less often."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the screen sometimes staying dim for half an hour after an app stopped keeping it on, instead of turning off.",
+            "Fixed Dark theme sometimes undoing a choice you made by hand when the tablet wakes up.",
+            "Fixed voice typing sometimes not starting."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.19-beta.10.47",
       "date": "2026-12-07",
       "title": "1.0.19, the first beta",
