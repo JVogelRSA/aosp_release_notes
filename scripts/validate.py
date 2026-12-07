@@ -64,8 +64,13 @@ def version_key(version):
 def internal_twin(version, previous):
     # Internal builds read the alpha file, and the app finds a build's release by its exact version.
     # So an internal build with the same number as an alpha build gets its own release, right under
-    # that alpha release: 1.0.18-internal.10.46 under 1.0.18-alpha.10.46.
-    return "-alpha." in previous and version == previous.replace("-alpha.", "-internal.", 1)
+    # that alpha release: 1.0.18-internal.10.46 under 1.0.18-alpha.10.46. The beta line (1.0.19 and
+    # later) reads the alpha file too, so the same holds under a beta release:
+    # 1.0.19-internal.10.47 under 1.0.19-beta.10.47.
+    for tag in ("-alpha.", "-beta."):
+        if tag in previous and version == previous.replace(tag, "-internal.", 1):
+            return True
+    return False
 
 
 def is_date(value):

@@ -14,8 +14,10 @@ how the app reads it. Read both before your first edit, and follow the existing 
 
 1. **Identify the target file and builds.**
    - The device is the `ro.product.device` codename. `jagar` is the DC-1.
-   - The channel is `alpha` for `-alpha` versions and `stable` otherwise; those are the only two
-     the app reads. For any other pre-release (`-beta`, `-rc`), ask which file it belongs in.
+   - The channel is `alpha` for `-alpha` and `-internal` versions and for the beta line
+     (`1.0.19-beta.…` and later), and `stable` otherwise; those are the only two files the app
+     reads. For any other pre-release (`-rc`, or a `-beta` before 1.0.19), ask which file it
+     belongs in.
    - Normalise each version to the published form: `1.0.18-alpha.10.13`. Drop the trailing
      firmware build number (`-1407`, `-26101600`) and OTA file name parts (`20261015.1558`,
      `jagar.user`, `signed-ota`). "Alpha 10.13" means `1.0.18-alpha.10.13` only if the file's

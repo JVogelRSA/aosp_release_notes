@@ -6,6 +6,98 @@
   "updatedAt": "2026-12-07",
   "releases": [
     {
+      "version": "1.0.19-beta.10.47",
+      "date": "2026-12-07",
+      "title": "1.0.19, the first beta",
+      "sections": [
+        {
+          "type": "important",
+          "title": "Important",
+          "items": [
+            "Clock is new. Alarms from the old Clock app don’t carry over, so open Clock and set them again before you rely on them."
+          ]
+        },
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "This is the first beta. Daylight Updates now names each beta release, starting with this one: 1.0.19 beta.",
+            "A new Clock app for alarms and timers replaces the old one.",
+            "If Gboard is installed, Daylight Keyboard can bring over the words Gboard learned.",
+            "Hold the Action button to grab part of the screen: drag a box with your finger or the pen, or tap Whole screen for a screenshot. Each grab is saved to your Snips folder."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Kindle stays ready in the background, even after you close it from the taskbar, so a double press of the power button opens it faster.",
+            "A quick swipe up from the bottom edge goes Home; slow down or pause partway up to open the taskbar instead.",
+            "Selected text has a see-through highlight, so you can still read it.",
+            "In the share menu, Copy now copies the shared text when there is some.",
+            "Pop-ups fit better when the tablet is sideways and the keyboard is up.",
+            "Some Settings pages, such as Wi-Fi and Bluetooth, open faster.",
+            "If a system app keeps crashing, your tablet now resets some settings to their defaults instead of offering to erase the tablet."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed a crash when you open the share menu.",
+            "Fixed crashes in Quick Settings.",
+            "Fixed a rare system crash after an app is updated.",
+            "Fixed the power-button border staying on screen after the screen turns off.",
+            "Fixed Daylight Updates trying again and again to install an update that had rolled back.",
+            "Fixed issues in the file picker and the app permission screens."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.19-internal.10.47",
+      "date": "2026-12-07",
+      "title": "What's new in 10.47 internal",
+      "sections": [
+        {
+          "type": "important",
+          "title": "Important",
+          "items": [
+            "Alarms from the old Clock app don’t carry over, so open Clock and set them again before you rely on them."
+          ]
+        },
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Hold the Action button to grab part of the screen: drag a box with your finger or the pen, or tap Whole screen for a screenshot. Each grab is saved to your Snips folder."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Kindle stays ready in the background, even after you close it from the taskbar, so a double press of the power button opens it faster.",
+            "A quick swipe up from the bottom edge goes Home; slow down or pause partway up to open the taskbar instead.",
+            "Selected text has a see-through highlight, so you can still read it.",
+            "In the share menu, Copy now copies the shared text when there is some.",
+            "Pop-ups fit better when the tablet is sideways and the keyboard is up.",
+            "Some Settings pages, such as Wi-Fi and Bluetooth, open faster."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed a rare system crash after an app is updated.",
+            "Fixed the power-button border staying on screen after the screen turns off.",
+            "Fixed Daylight Updates trying again and again to install an update that had rolled back.",
+            "Fixed issues in the file picker and the app permission screens."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.18-alpha.10.46",
       "date": "2026-12-06",
       "title": "What's new in 10.46",

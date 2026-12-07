@@ -12,7 +12,9 @@ https://raw.githubusercontent.com/makedaylight/aosp_release_notes/main/v1/<devic
 
 - `<device>` is the device's `ro.product.device` (for example `jagar`).
 - `<channel>` is `alpha` when the running build is an alpha or internal tag (`1.0.18-alpha.…`,
-  `1.0.18-internal.…`), otherwise `stable`. There is no `internal.json`.
+  `1.0.18-internal.…`) or on the beta line (`1.0.19-beta.…` and later, from Daylight Updates
+  1.6.4), otherwise `stable`. There is no `internal.json` or `beta.json`. The older betas
+  (`1.0.10-beta.…`) were customer builds and read `stable`.
 
 If the file is missing or broken, the app shows "Couldn't load release notes" and a retry button.
 It keeps the last good copy, so devices that loaded the notes once can still see them offline.
@@ -45,8 +47,9 @@ It keeps the last good copy, so devices that loaded the notes once can still see
 - **`releases`** go newest first. The app marks the release whose version matches the
   installed build as **Installed**, and leads with the release of the update that is waiting,
   else the installed build's, else the newest. It matches the exact version, so an internal
-  build needs its own release (`1.0.18-internal.10.46`), placed right under the alpha release
-  with the same number; otherwise an internal tablet leads with some other release.
+  build needs its own release (`1.0.18-internal.10.46`), placed right under the alpha or beta
+  release with the same number (`1.0.19-internal.10.47` under `1.0.19-beta.10.47`); otherwise
+  an internal tablet leads with some other release.
 - **`version`** is the build's `ro.mediatek.version.release` without the trailing firmware
   build number: `1.0.18-alpha.10.12`, not `1.0.18-alpha.10.12-1407`.
 - **Section types:** `important`, `new`, `improvements` and `fixes` are shown in that order.
