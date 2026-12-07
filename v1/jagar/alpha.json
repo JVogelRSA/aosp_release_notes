@@ -3,8 +3,110 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "releases": [
+    {
+      "version": "1.0.20-beta.10.48",
+      "date": "2026-12-08",
+      "title": "1.0.20 beta",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Claude, ChatGPT, Codex, GrokBot and Antigravity now come built in as web apps.",
+            "Settings now shows the release you're on, such as 1.0.20 beta, under SolOS version; the full version number is under Build number.",
+            "Daylight Updates 1.6.5: messages from Daylight can now arrive within a minute while the screen is on."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Kindle stays open even better: it is ready right after you unlock, there is no white flash while it starts, and one swipe in Recents puts it away instead of closing it. Clear all still closes it.",
+            "The Wi-Fi and Bluetooth pop-ups in the quick menu open with a fresh list and look for nearby networks and devices again. Their window is taller, with Rescan, Settings and close buttons.",
+            "Pop-ups such as the Wi-Fi and Bluetooth pickers no longer open full Settings behind them, and the keyboard shows up above pop-ups.",
+            "The share menu opens faster and scrolls more smoothly, and its preview shows the title of what you share.",
+            "In the share menu, Quick Share comes first in the apps row, apps with several choices, such as Gmail, show them on a card in the middle of the screen, and suggested people show their names.",
+            "Text is no longer cut off on many Settings pages.",
+            "In Settings, System & home is now called Home screen, and search sits at the top of the left sidebar.",
+            "Key mapper and Captions fit better when the tablet is sideways, and each account in Account sync has its own icon.",
+            "Display size starts from the DC-1 screen's own size, so Default looks the way it should. The gesture settings are updated too.",
+            "Dark theme follows your schedule better, also when the tablet comes out of standby.",
+            "Wireless debugging shows your tablet's IP address and port, and its pairing pop-up is clearer.",
+            "Screen grab mode has a darker shade that says what to do, you can draw with your finger in mark-up, and a shorter hold of the Action button starts it.",
+            "The power button stays quiet during the setup tutorial.",
+            "The quick menu fits on screen without cutting anything off.",
+            "Apps open faster.",
+            "Web apps you install from Chrome work better.",
+            "Your tablet uses less battery while the screen is on: a motion sensor it never used is now off, and Light off in bright light checks the light less often.",
+            "Updated apps: Home, Reader (it can now bring in your books from Oodi), HUD, Store, Note Overlay, Daylight Accounts, Files and Preview."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the quick menu sometimes not responding to touch after you close the Wi-Fi or Bluetooth pop-up.",
+            "Fixed pairing a companion device failing when you take a moment to tap Allow.",
+            "Fixed the on-screen keyboard sometimes not coming back after you take off the keyboard case.",
+            "Fixed the screen sometimes staying dim for half an hour after an app stopped keeping it on, instead of turning off.",
+            "Fixed voice typing sometimes not starting."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.20-internal.10.48",
+      "date": "2026-12-08",
+      "title": "What's new in 10.48 internal",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "Claude, ChatGPT, Codex, GrokBot and Antigravity now come built in as web apps.",
+            "Settings now shows the build you're on, such as 10.48 internal, under SolOS version; the full version number is under Build number.",
+            "Daylight Updates 1.6.5: messages from Daylight can now arrive within a minute while the screen is on."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Kindle stays open even better: it is ready right after you unlock, there is no white flash while it starts, and one swipe in Recents puts it away instead of closing it. Clear all still closes it.",
+            "The Wi-Fi and Bluetooth pop-ups in the quick menu open with a fresh list and look for nearby networks and devices again. Their window is taller, with Rescan, Settings and close buttons.",
+            "Pop-ups such as the Wi-Fi and Bluetooth pickers no longer open full Settings behind them, and the keyboard shows up above pop-ups.",
+            "The share menu opens faster and scrolls more smoothly, and its preview shows the title of what you share.",
+            "In the share menu, Quick Share comes first in the apps row, apps with several choices, such as Gmail, show them on a card in the middle of the screen, and suggested people show their names.",
+            "Text is no longer cut off on many Settings pages.",
+            "In Settings, System & home is now called Home screen, and search sits at the top of the left sidebar.",
+            "Key mapper and Captions fit better when the tablet is sideways, and each account in Account sync has its own icon.",
+            "Display size starts from the DC-1 screen's own size, so Default looks the way it should. The gesture settings are updated too.",
+            "Dark theme follows your schedule better, also when the tablet comes out of standby.",
+            "Wireless debugging shows your tablet's IP address and port, and its pairing pop-up is clearer.",
+            "Screen grab mode has a darker shade that says what to do, you can draw with your finger in mark-up, and a shorter hold of the Action button starts it.",
+            "The power button stays quiet during the setup tutorial.",
+            "The quick menu fits on screen without cutting anything off.",
+            "Apps open faster.",
+            "Web apps you install from Chrome work better.",
+            "Your tablet uses less battery while the screen is on: a motion sensor it never used is now off, and Light off in bright light checks the light less often.",
+            "Updated apps: Home, Reader (it can now bring in your books from Oodi), HUD, Store, Note Overlay, Daylight Accounts, Files and Preview."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the quick menu sometimes not responding to touch after you close the Wi-Fi or Bluetooth pop-up.",
+            "Fixed pairing a companion device failing when you take a moment to tap Allow.",
+            "Fixed the on-screen keyboard sometimes not coming back after you take off the keyboard case.",
+            "Fixed the screen sometimes staying dim for half an hour after an app stopped keeping it on, instead of turning off.",
+            "Fixed voice typing sometimes not starting."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.0.19-beta.10.47",
       "date": "2026-12-07",
