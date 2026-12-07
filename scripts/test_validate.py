@@ -256,6 +256,18 @@ class FeedTest(RepoCase):
         self.assertOneError(errors, "feature pictures add up to", "under 4 MB")
 
 
+class InternalTwinTest(unittest.TestCase):
+    def test_an_internal_release_may_sit_under_its_alpha_or_beta_twin(self):
+        self.assertTrue(validate.internal_twin("1.0.18-internal.10.46", "1.0.18-alpha.10.46"))
+        self.assertTrue(validate.internal_twin("1.0.19-internal.10.47", "1.0.19-beta.10.47"))
+
+    def test_only_the_same_number_is_a_twin(self):
+        self.assertFalse(validate.internal_twin("1.0.19-internal.10.48", "1.0.19-beta.10.47"))
+        self.assertFalse(validate.internal_twin("1.1.0-internal.10.47", "1.0.19-beta.10.47"))
+        self.assertFalse(validate.internal_twin("1.0.19-beta.10.47", "1.0.19-internal.10.47"))
+        self.assertFalse(validate.internal_twin("1.0.19-alpha.10.47", "1.0.19-beta.10.47"))
+
+
 class PublishedFeedTest(unittest.TestCase):
     def test_every_feed_file_in_the_repo_passes(self):
         out, errors = io.StringIO(), io.StringIO()
