@@ -24,19 +24,24 @@
             "This is the first beta. Daylight Updates now names each beta release, starting with this one: 1.0.19 beta.",
             "A new Clock app for alarms and timers replaces the old one.",
             "If Gboard is installed, Daylight Keyboard can bring over the words Gboard learned.",
-            "Hold the Action button to grab part of the screen: drag a box with your finger or the pen, or tap Whole screen for a screenshot. Each grab is saved to your Snips folder."
+            "Hold the Action button to grab part of the screen: drag a box with your finger or the pen to save it to your Snips folder, or tap Whole screen to take a normal screenshot."
           ]
         },
         {
           "type": "improvements",
           "title": "Smaller changes",
           "items": [
-            "Kindle stays ready in the background, even after you close it from the taskbar, so a double press of the power button opens it faster.",
+            "Kindle stays ready in the background, even after you swipe it away in Recents, so a double press of the power button opens it faster.",
             "A quick swipe up from the bottom edge goes Home; slow down or pause partway up to open the taskbar instead.",
             "Selected text has a see-through highlight, so you can still read it.",
+            "The share menu shows previews of the photos and files you share, and an All apps list.",
             "In the share menu, Copy now copies the shared text when there is some.",
             "Pop-ups fit better when the tablet is sideways and the keyboard is up.",
-            "Some Settings pages, such as Wi-Fi and Bluetooth, open faster.",
+            "Some Settings pages, such as Apps and App info, open faster.",
+            "Bluetooth and Wi-Fi scan for nearby devices again on their own when you turn them off and back on.",
+            "Font size changes apply right away across Settings and system pop-ups.",
+            "The photo picker fills more of the screen and shows more photos at once.",
+            "Opening a file from an app goes straight to the file picker, without asking you to choose between Drive and Files first.",
             "If a system app keeps crashing, your tablet now resets some settings to their defaults instead of offering to erase the tablet."
           ]
         },
@@ -46,10 +51,10 @@
           "items": [
             "Fixed a crash when you open the share menu.",
             "Fixed crashes in Quick Settings.",
-            "Fixed a rare system crash after an app is updated.",
+            "Fixed apps sometimes crashing right after an app update or a language change.",
             "Fixed the power-button border staying on screen after the screen turns off.",
             "Fixed Daylight Updates trying again and again to install an update that had rolled back.",
-            "Fixed issues in the file picker and the app permission screens."
+            "Fixed issues in the app permission screens."
           ]
         }
       ]
@@ -70,29 +75,34 @@
           "type": "new",
           "title": "What's new",
           "items": [
-            "Hold the Action button to grab part of the screen: drag a box with your finger or the pen, or tap Whole screen for a screenshot. Each grab is saved to your Snips folder."
+            "Hold the Action button to grab part of the screen: drag a box with your finger or the pen to save it to your Snips folder, or tap Whole screen to take a normal screenshot."
           ]
         },
         {
           "type": "improvements",
           "title": "Smaller changes",
           "items": [
-            "Kindle stays ready in the background, even after you close it from the taskbar, so a double press of the power button opens it faster.",
+            "Kindle stays ready in the background, even after you swipe it away in Recents, so a double press of the power button opens it faster.",
             "A quick swipe up from the bottom edge goes Home; slow down or pause partway up to open the taskbar instead.",
             "Selected text has a see-through highlight, so you can still read it.",
+            "The share menu shows previews of the photos and files you share, and an All apps list.",
             "In the share menu, Copy now copies the shared text when there is some.",
             "Pop-ups fit better when the tablet is sideways and the keyboard is up.",
-            "Some Settings pages, such as Wi-Fi and Bluetooth, open faster."
+            "Some Settings pages, such as Apps and App info, open faster.",
+            "Bluetooth and Wi-Fi scan for nearby devices again on their own when you turn them off and back on.",
+            "Font size changes apply right away across Settings and system pop-ups.",
+            "The photo picker fills more of the screen and shows more photos at once.",
+            "Opening a file from an app goes straight to the file picker, without asking you to choose between Drive and Files first."
           ]
         },
         {
           "type": "fixes",
           "title": "Fixes",
           "items": [
-            "Fixed a rare system crash after an app is updated.",
+            "Fixed apps sometimes crashing right after an app update or a language change.",
             "Fixed the power-button border staying on screen after the screen turns off.",
             "Fixed Daylight Updates trying again and again to install an update that had rolled back.",
-            "Fixed issues in the file picker and the app permission screens."
+            "Fixed issues in the app permission screens."
           ]
         }
       ]
