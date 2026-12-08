@@ -3,11 +3,11 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-07",
   "releases": [
     {
       "version": "1.0.20-beta.10.48",
-      "date": "2026-12-08",
+      "date": "2026-12-07",
       "title": "1.0.20 beta",
       "sections": [
         {
@@ -58,7 +58,7 @@
     },
     {
       "version": "1.0.20-internal.10.48",
-      "date": "2026-12-08",
+      "date": "2026-12-07",
       "title": "What's new in 10.48 internal",
       "sections": [
         {
