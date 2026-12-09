@@ -3,8 +3,88 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "releases": [
+    {
+      "version": "1.1.2-beta.10.51",
+      "date": "2026-12-09",
+      "title": "1.1.2 beta",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "SolOS 1.1.2 brings everything in 1.1.1 plus the changes below.",
+            "Daylight Updates 1.6.7: installing a SolOS update now takes two taps.",
+            "Every press of the Action button now counts, even quick presses one after another.",
+            "A \"Whole screen\" screen grab is now copied to the clipboard, so you can paste it straight into another app. If you mark up or delete the grab, the clipboard follows.",
+            "Animations across the tablet are now twice as fast by default (0.5x). If you had picked 1x in Developer options, it moves to 0.5x once.",
+            "Updated Home, HUD (new look for chat bubbles), Note Overlay and the on-screen keyboard."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "You now hold the Action button a little longer (250 ms) before a screen grab starts, so a normal press is less likely to grab the screen by mistake.",
+            "In Settings, links from a screen open on the right page, and \"Opening links\" now takes you to Apps.",
+            "Permission pages in Settings remember whether you were looking at All or Apps.",
+            "The battery row in Settings shows a charging bolt, and says charging only when the tablet is really charging.",
+            "Settings sidebar titles fit on one line.",
+            "Tablets that came from SolOS 0.9.9 with the larger factory text size move to the normal text size once.",
+            "Typing on a Mac into the tablet is now switched on only when a Mac session starts, instead of always from startup.",
+            "Built in: Home 2026.12.09.1, HUD 2026.12.09.1, Note Overlay 2026.12.09.1, keyboard 2026.12.09.3, Reader 2026.12.08.2."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the Action button sometimes needing a second press to open Note Overlay, and a slow second press closing the Daily Note."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.2-internal.10.51",
+      "date": "2026-12-09",
+      "title": "1.1.2 internal",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "SolOS 1.1.2 brings everything in 1.1.1 plus the changes below.",
+            "Daylight Updates 1.6.7: installing a SolOS update now takes two taps.",
+            "Every press of the Action button now counts, even quick presses one after another.",
+            "A \"Whole screen\" screen grab is now copied to the clipboard, so you can paste it straight into another app. If you mark up or delete the grab, the clipboard follows.",
+            "Animations across the tablet are now twice as fast by default (0.5x). If you had picked 1x in Developer options, it moves to 0.5x once.",
+            "Updated Home, HUD (new look for chat bubbles), Note Overlay and the on-screen keyboard."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "You now hold the Action button a little longer (250 ms) before a screen grab starts, so a normal press is less likely to grab the screen by mistake.",
+            "In Settings, links from a screen open on the right page, and \"Opening links\" now takes you to Apps.",
+            "Permission pages in Settings remember whether you were looking at All or Apps.",
+            "The battery row in Settings shows a charging bolt, and says charging only when the tablet is really charging.",
+            "Settings sidebar titles fit on one line.",
+            "Tablets that came from SolOS 0.9.9 with the larger factory text size move to the normal text size once.",
+            "Typing on a Mac into the tablet is now switched on only when a Mac session starts, instead of always from startup.",
+            "Built in: Home 2026.12.09.1, HUD 2026.12.09.1, Note Overlay 2026.12.09.1, keyboard 2026.12.09.3, Reader 2026.12.08.2."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the Action button sometimes needing a second press to open Note Overlay, and a slow second press closing the Daily Note."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.1.1-beta.10.50",
       "date": "2026-12-08",
