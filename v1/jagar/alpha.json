@@ -6,6 +6,87 @@
   "updatedAt": "2026-12-08",
   "releases": [
     {
+      "version": "1.1.1-beta.10.50",
+      "date": "2026-12-08",
+      "title": "1.1.1 beta",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "SolOS 1.1.1 brings everything in 1.1 plus the changes below.",
+            "A new tutorial shows you around the first time you set up the tablet, with an updated Home and HUD.",
+            "Daylight Updates 1.6.6: app updates that are waiting, such as Home, now show on the Updates screen, and you can install them from there.",
+            "Reader brings over your documents from the old Reader app when you scan for files, and its Settings show what came over.",
+            "The on-screen keyboard has a new layout.",
+            "Files and Preview are updated: a better file picker, Open with, and sharing from Files."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Daylight Updates says SolOS is up to date only after Daylight's server has answered.",
+            "Quick Share now comes first in the share menu.",
+            "Voice typing with Gemini now connects through Daylight's own server.",
+            "Voice typing keeps going when you turn the tablet.",
+            "On the Home screen, the old library app is now called Legacy Reader.",
+            "A background system task now stops once its work is done instead of staying open all day."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed some apps crashing when they open the share menu.",
+            "Fixed problems bringing documents into Reader.",
+            "Fixed typing apostrophes and words with three of the same letter in a row on the keyboard.",
+            "Fixed the text cursor in Chrome when typing with the on-screen keyboard."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.1-internal.10.50",
+      "date": "2026-12-08",
+      "title": "1.1.1 internal",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "SolOS 1.1.1 brings everything in 1.1 plus the changes below.",
+            "A new tutorial shows you around the first time you set up the tablet, with an updated Home and HUD.",
+            "Daylight Updates 1.6.6: app updates that are waiting, such as Home, now show on the Updates screen, and you can install them from there.",
+            "Reader brings over your documents from the old Reader app when you scan for files, and its Settings show what came over.",
+            "The on-screen keyboard has a new layout."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "Daylight Updates says SolOS is up to date only after Daylight's server has answered.",
+            "Quick Share now comes first in the share menu.",
+            "Voice typing with Gemini now connects through Daylight's own server.",
+            "Voice typing keeps going when you turn the tablet.",
+            "On the Home screen, the old library app is now called Legacy Reader.",
+            "A background system task now stops once its work is done instead of staying open all day."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed some apps crashing when they open the share menu.",
+            "Fixed problems bringing documents into Reader.",
+            "Fixed typing apostrophes and words with three of the same letter in a row on the keyboard.",
+            "Fixed the text cursor in Chrome when typing with the on-screen keyboard."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.1.0-beta.10.49",
       "date": "2026-12-08",
       "title": "1.1 beta",
