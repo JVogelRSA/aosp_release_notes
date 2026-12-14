@@ -3,8 +3,92 @@
   "product": "SolOS",
   "device": "jagar",
   "channel": "alpha",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "releases": [
+    {
+      "version": "1.2.4-beta.10.56",
+      "date": "2026-12-13",
+      "title": "1.2.4 beta",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "SolOS 1.2.4 brings everything in 1.2.3, including the taskbar change from 1.2.1 (the taskbar now comes up only after a short pause), plus the changes below.",
+            "If you came from SolOS 0.9.9, much more is new for you, such as the new Home screen, the quick menu and Note Overlay: the earlier releases below describe it."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "The message that tells you your tablet is now on a new SolOS version waits until you unlock the tablet, instead of showing over the lock screen.",
+            "Sharing or opening an update file (.zip) no longer shows the older \"Install update from file (legacy backup)\" choice alongside Software Updates.",
+            "Android Auto is built in again, as it was in SolOS 0.9.9; it has no Home screen icon.",
+            "When the system itself crashes, the technical report your tablet sends Daylight now includes the first line of the error message and of each underlying cause, with email addresses and the paths of your own files removed.",
+            "Built in: the same app versions as in 1.2.3; Software Updates is still numbered 1.6.8 but has the changes listed here, and the on-screen keyboard stays at 2026.12.10.2."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the tablet restarting over and over as it starts up when an app asks for a system permission it is not allowed to have: the tablet now starts, and that app goes without the permission.",
+            "Fixed the screen sometimes staying on after an update installed by itself while the screen was off and restarted the tablet: the tablet now goes back to sleep after the restart (this update is still installed by the Software Updates version already on your tablet, so the fix shows from the next update on).",
+            "Fixed display size and font size going back to the default with each update on tablets set up on SolOS.",
+            "Fixed text getting smaller when a tablet updates from SolOS 0.9.9 and keeps its display size: its text size now stays as it was; if your text already got smaller with an earlier update, you can make it larger again in Settings.",
+            "Fixed Settings turning Daylight Keyboard and Gboard back on, and a keyboard from another maker such as FUTO Keyboard off, when you change which on-screen keyboards are on.",
+            "Fixed a system restart that could happen when you uninstall the updates of a built-in app."
+          ]
+        },
+        {
+          "type": "known_issues",
+          "title": "Known issues",
+          "items": [
+            "On a tablet that came from SolOS 0.9.9, has no screen lock and has not finished the SolOS setup, the screen can stay on after this update restarts the tablet; finish the setup and the screen turns off as usual."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.2.4-internal.10.56",
+      "date": "2026-12-13",
+      "title": "1.2.4 internal",
+      "sections": [
+        {
+          "type": "new",
+          "title": "What's new",
+          "items": [
+            "SolOS 1.2.4 brings everything in 1.2.3 plus the changes below."
+          ]
+        },
+        {
+          "type": "improvements",
+          "title": "Smaller changes",
+          "items": [
+            "The message that tells you your tablet is now on a new SolOS version waits until you unlock the tablet, instead of showing over the lock screen.",
+            "Sharing or opening an update file (.zip) no longer shows the older \"Install update from file (legacy backup)\" choice alongside Software Updates.",
+            "Android Auto is built in again, as it was in SolOS 0.9.9; it has no Home screen icon.",
+            "When the system itself crashes, the technical report your tablet sends Daylight now includes the first line of the error message and of each underlying cause, with email addresses and the paths of your own files removed.",
+            "Home 2026.12.11.3: in first-time setup, the time zone page shows the time zone in use at the top, and tapping the search lists cities right away, those in that time zone first.",
+            "Reader (New) 2026.12.11.2: text files (.txt) can now be opened with Reader or shared to it, and they open as Dynamic text, showing the text as written.",
+            "Reader (New) 2026.12.11.2: the library describes every document the same way everywhere, what it is and then how it is read, such as \"EPUB · Dynamic text\" or \"Web · PDF\".",
+            "Built in: Home 2026.12.11.3, Daylight Accounts 2026.12.11.1, Reader (New) 2026.12.11.2; Software Updates is still numbered 1.6.8 but has the changes listed here, and the on-screen keyboard stays at 2026.12.10.2."
+          ]
+        },
+        {
+          "type": "fixes",
+          "title": "Fixes",
+          "items": [
+            "Fixed the tablet restarting over and over as it starts up when an app asks for a system permission it is not allowed to have: the tablet now starts, and that app goes without the permission.",
+            "Fixed the screen sometimes staying on after an update installed by itself while the screen was off and restarted the tablet: the tablet now goes back to sleep after the restart (this update is still installed by the Software Updates version already on your tablet, so the fix shows from the next update on).",
+            "Fixed display size and font size going back to the default with each update on tablets set up on SolOS.",
+            "Fixed Settings turning Daylight Keyboard and Gboard back on, and a keyboard from another maker such as FUTO Keyboard off, when you change which on-screen keyboards are on.",
+            "Fixed a system restart that could happen when you uninstall the updates of a built-in app."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.2.3-beta.10.55",
       "date": "2026-12-11",
